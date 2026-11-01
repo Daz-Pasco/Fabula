@@ -1,0 +1,25 @@
+{
+  "name": "@fabula/env",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./assistant": "./src/assistant.ts",
+    "./auth": "./src/auth.ts",
+    "./catalog": "./src/catalog.ts",
+    "./database": "./src/database.ts",
+    "./load": "./src/load.ts",
+    "./reader": "./src/reader.ts",
+    "./recommender": "./src/recommender.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}

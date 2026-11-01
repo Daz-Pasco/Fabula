@@ -1,0 +1,28 @@
+{
+  "name": "@fabula/epub",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./card": "./src/card.ts",
+    "./cover": "./src/cover.ts",
+    "./errors": "./src/errors.ts",
+    "./language": "./src/language.ts",
+    "./prepare": "./src/prepare.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fabula/contracts": "workspace:*",
+    "domhandler": "catalog:",
+    "htmlparser2": "catalog:",
+    "image-size": "catalog:",
+    "sanitize-html": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/sanitize-html": "catalog:",
+    "typescript": "catalog:"
+  }
+}
