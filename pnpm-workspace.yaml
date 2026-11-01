@@ -1,0 +1,78 @@
+packages: ["apps/*", "packages/*", "tools/*"]
+saveExact: true
+engineStrict: true
+autoInstallPeers: false
+strictPeerDependencies: true
+verifyDepsBeforeRun: error
+catalog:
+  "@opentelemetry/api": "1.10.0"
+  "@orpc/node": "2.0.0-beta.55"
+  "@testing-library/dom": "10.4.2"
+  "@testing-library/react": "16.3.3"
+  "@testing-library/user-event": "14.6.15"
+  "jsdom": "31.3.0"
+  "pdfjs-dist": "6.5.438"
+  "pg-boss": "12.43.0"
+  "tla": "0.0.30"
+  "vitest": "5.1.2"
+  "@biomejs/biome": "2.6.11"
+  "turbo": "2.11.17"
+  "typescript": "7.1.2"
+  "@types/node": "26.6.12"
+  "@types/react": "19.3.4"
+  "@types/react-dom": "19.3.0"
+  "@types/pg": "8.23.1"
+  "react": "19.3.1"
+  "react-dom": "19.3.1"
+  "vite": "8.4.5"
+  "@vitejs/plugin-react": "6.3.1"
+  "nitro": "3.0.261221-rc"
+  "tailwindcss": "4.3.5"
+  "@tailwindcss/vite": "4.3.5"
+  "@tanstack/react-start": "1.170.1"
+  "@tanstack/react-router": "1.171.0"
+  "@tanstack/react-router-ssr-query": "1.167.3"
+  "@tanstack/react-query": "5.108.9"
+  "@tanstack/react-form": "1.33.6"
+  "@tanstack/react-table": "9.3.4"
+  "@orpc/client": "2.0.0-beta.55"
+  "@orpc/server": "2.0.0-beta.55"
+  "@orpc/contract": "2.0.0-beta.55"
+  "@orpc/ratelimit": "2.0.0-beta.55"
+  "@orpc/tanstack-query": "2.0.0-beta.55"
+  "@tanstack/ai": "1.15.0"
+  "@tanstack/ai-openai": "1.5.0"
+  "react-markdown": "10.1.0"
+  "remark-gfm": "4.0.1"
+  "remark-breaks": "4.0.0"
+  "zod": "4.6.7"
+  "better-auth": "1.8.0-beta.13"
+  "@better-auth/core": "1.8.0-beta.13"
+  "@better-auth/drizzle-adapter": "1.8.0-beta.13"
+  "drizzle-orm": "1.0.0-rc.6"
+  "drizzle-kit": "1.0.0-rc.6"
+  "pg": "8.23.1"
+  "@ui-sdk/core": "0.1.0-beta.26"
+  "@ui-sdk/react": "0.1.0-beta.26"
+  "@fontsource-variable/geist": "5.3.1"
+  "class-variance-authority": "0.7.1"
+  "cn": "0.5.2"
+  "lucide-react": "1.94.0"
+  "htmlparser2": "12.0.0"
+  "domhandler": "6.0.1"
+  "image-size": "2.4.0"
+  "sanitize-html": "2.19.0"
+  "@types/sanitize-html": "2.16.2"
+  "html-react-parser": "6.1.13"
+  "minisearch": "7.2.0"
+  "tsx": "4.23.16"
+  "sharp": "0.35.6"
+allowBuilds:
+  esbuild: false
+minimumReleaseAgeExclude:
+  - env-runner@0.3.13
+  - nitro@3.0.261221-rc
+  - vite@8.4.5
+  - "@tanstack/react-table@9.3.4"
+  - "@tanstack/table-core@9.3.4"
+  - tla@0.0.30

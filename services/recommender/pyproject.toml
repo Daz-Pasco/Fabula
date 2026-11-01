@@ -1,0 +1,24 @@
+[project]
+name = "fabula-recommender"
+version = "4.0.0"
+description = "Ranks catalog works for Fabula"
+requires-python = "==3.14.*"
+dependencies = [
+  "fastapi",
+  "implicit",
+  "joblib",
+  "numpy",
+  "pydantic",
+  "pydantic-settings",
+  "scikit-learn",
+  "scipy",
+  "threadpoolctl",
+  "uvicorn",
+]
+
+[dependency-groups]
+evaluation = ["orjson", "psutil"]
+
+[tool.uv]
+package = false
+prerelease = "allow"

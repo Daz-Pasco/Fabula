@@ -1,0 +1,17 @@
+[project]
+name = "fabula-speech"
+version = "1.0.0"
+description = "Text-to-speech service for Fabula"
+requires-python = "==3.14.*"
+dependencies = [
+  "fastapi",
+  "kokoro-onnx==0.7.0",
+  "numpy",
+  "onnxruntime",
+  "phonemizer",
+  "pydantic",
+  "uvicorn",
+]
+
+[tool.uv]
+package = false
