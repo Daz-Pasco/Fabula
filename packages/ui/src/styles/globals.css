@@ -1,0 +1,37 @@
+@import "@ui-sdk/core/layer.css";
+@import "@fontsource-variable/geist/wght.css";
+@import "tailwindcss" source(none);
+@import "./theme.css";
+@import "./palette.css";
+@import "./base.css";
+@import "./motion.css";
+@import "./dot-card.css";
+@import "./view-transitions.css";
+@import "./toast.css";
+
+@source "..";
+
+@custom-variant dark {
+  &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(
+      :root:not([data-color-scheme="light"]),
+      :root:not([data-color-scheme="light"]) *
+    ) {
+      @slot;
+    }
+  }
+}
+
+@utility stream-caret {
+  & > :is(p, h3, h4, h5, h6):last-child::after,
+  &
+    > :is(ul, ol):last-child
+    > li:last-child:not(:has(> :last-child:is(p, ul, ol)))::after,
+  & > :is(ul, ol):last-child > li:last-child > p:last-child::after {
+    @apply ml-0.5 inline-block h-[1.05em] w-0.5 rounded-[1px] bg-current align-text-bottom;
+    content: "";
+  }
+}
