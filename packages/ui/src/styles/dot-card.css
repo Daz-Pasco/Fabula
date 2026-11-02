@@ -1,0 +1,86 @@
+@utility dot-card {
+  --card-inset: 1rem;
+  --card-width: min(27rem, 100vw - 2 * var(--card-inset));
+  --card-height: min(42rem, 100dvh - 2 * var(--card-inset));
+  --dot-size: 3.5rem;
+  --dot-shadow: 0 0.25rem 1rem rgb(0 0 0 / 0.16);
+  --dot-shrink: calc(2 / 3.5);
+  --dot-rise: calc(var(--dot-size) + 0.75rem - var(--card-height));
+  --cut: calc(100% - var(--dot-size) + 2px);
+
+  display: contents;
+
+  @variant md {
+    --card-inset: 1.5rem;
+  }
+}
+
+@utility dot-card-dot {
+  position: fixed;
+  right: var(--card-inset);
+  bottom: var(--card-inset);
+  z-index: 41;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  transform-origin: 0 0;
+  box-shadow: var(--dot-shadow);
+  transition:
+    translate 320ms var(--ease-glide),
+    scale 320ms var(--ease-glide),
+    box-shadow 320ms var(--ease-glide);
+
+  &[data-open] {
+    translate: calc(var(--dot-size) + 0.75rem - var(--card-width))
+      var(--dot-rise);
+    scale: var(--dot-shrink);
+    box-shadow: 0 0 0 transparent;
+    transition-duration: 460ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+@utility dot-card-panel {
+  right: var(--card-inset);
+  bottom: var(--card-inset);
+  width: var(--card-width);
+  height: var(--card-height);
+  border-radius: var(--radius-3xl);
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--foreground) 8%, transparent),
+    0 1rem 2.25rem -0.75rem rgb(0 0 0 / 0.28);
+  clip-path: inset(-2.5rem round calc(var(--radius-3xl) + 2.5rem));
+  transition: clip-path 460ms var(--ease-glide);
+
+  & > * {
+    transition: opacity 260ms ease-out 140ms;
+  }
+
+  &:is([data-starting-style], [data-ending-style]) {
+    clip-path: inset(
+      var(--cut) 2px 2px var(--cut) round calc(var(--dot-size) / 2)
+    );
+
+    & > * {
+      opacity: 0;
+    }
+  }
+
+  &[data-ending-style] {
+    transition-duration: 320ms;
+
+    & > * {
+      transition: opacity 120ms ease-out;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    & > * {
+      transition: none;
+    }
+  }
+}
