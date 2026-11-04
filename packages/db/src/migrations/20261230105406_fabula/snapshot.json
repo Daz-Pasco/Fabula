@@ -1,0 +1,6357 @@
+{
+  "type": "base",
+  "version": "10",
+  "dialect": "postgres",
+  "id": "0fdf9671-3df1-457e-b5cd-424b49bc4693",
+  "prevIds": [
+    "00000000-0000-0000-0000-000000000000"
+  ],
+  "footprints": [
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "assistant_action_state"
+      ],
+      "writes": [
+        "s|enum|public.assistant_action_state",
+        "n|enum|public.assistant_action_state",
+        "e|enum|public.assistant_action_state",
+        "n|type|public.assistant_action_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "assistant_answer_length"
+      ],
+      "writes": [
+        "s|enum|public.assistant_answer_length",
+        "n|enum|public.assistant_answer_length",
+        "e|enum|public.assistant_answer_length",
+        "n|type|public.assistant_answer_length"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "assistant_color"
+      ],
+      "writes": [
+        "s|enum|public.assistant_color",
+        "n|enum|public.assistant_color",
+        "e|enum|public.assistant_color",
+        "n|type|public.assistant_color"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "assistant_face"
+      ],
+      "writes": [
+        "s|enum|public.assistant_face",
+        "n|enum|public.assistant_face",
+        "e|enum|public.assistant_face",
+        "n|type|public.assistant_face"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "assistant_tone"
+      ],
+      "writes": [
+        "s|enum|public.assistant_tone",
+        "n|enum|public.assistant_tone",
+        "e|enum|public.assistant_tone",
+        "n|type|public.assistant_tone"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "assistant_run_failure"
+      ],
+      "writes": [
+        "s|enum|public.assistant_run_failure",
+        "n|enum|public.assistant_run_failure",
+        "e|enum|public.assistant_run_failure",
+        "n|type|public.assistant_run_failure"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "assistant_run_state"
+      ],
+      "writes": [
+        "s|enum|public.assistant_run_state",
+        "n|enum|public.assistant_run_state",
+        "e|enum|public.assistant_run_state",
+        "n|type|public.assistant_run_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "assistant_tool"
+      ],
+      "writes": [
+        "s|enum|public.assistant_tool",
+        "n|enum|public.assistant_tool",
+        "e|enum|public.assistant_tool",
+        "n|type|public.assistant_tool"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "review_state"
+      ],
+      "writes": [
+        "s|enum|public.review_state",
+        "n|enum|public.review_state",
+        "e|enum|public.review_state",
+        "n|type|public.review_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "interaction_kind"
+      ],
+      "writes": [
+        "s|enum|public.interaction_kind",
+        "n|enum|public.interaction_kind",
+        "e|enum|public.interaction_kind",
+        "n|type|public.interaction_kind"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "interaction_origin"
+      ],
+      "writes": [
+        "s|enum|public.interaction_origin",
+        "n|enum|public.interaction_origin",
+        "e|enum|public.interaction_origin",
+        "n|type|public.interaction_origin"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "reading_state"
+      ],
+      "writes": [
+        "s|enum|public.reading_state",
+        "n|enum|public.reading_state",
+        "e|enum|public.reading_state",
+        "n|type|public.reading_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "personal_document_format"
+      ],
+      "writes": [
+        "s|enum|public.personal_document_format",
+        "n|enum|public.personal_document_format",
+        "e|enum|public.personal_document_format",
+        "n|type|public.personal_document_format"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "personal_document_state"
+      ],
+      "writes": [
+        "s|enum|public.personal_document_state",
+        "n|enum|public.personal_document_state",
+        "e|enum|public.personal_document_state",
+        "n|type|public.personal_document_state"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "reader_flow"
+      ],
+      "writes": [
+        "s|enum|public.reader_flow",
+        "n|enum|public.reader_flow",
+        "e|enum|public.reader_flow",
+        "n|type|public.reader_flow"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "reader_font"
+      ],
+      "writes": [
+        "s|enum|public.reader_font",
+        "n|enum|public.reader_font",
+        "e|enum|public.reader_font",
+        "n|type|public.reader_font"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_enum",
+      "statementTarget": [
+        "enum",
+        "public",
+        "reader_theme"
+      ],
+      "writes": [
+        "s|enum|public.reader_theme",
+        "n|enum|public.reader_theme",
+        "e|enum|public.reader_theme",
+        "n|type|public.reader_theme"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_action"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_action",
+        "n|tbl|public.assistant_action",
+        "e|tbl|public.assistant_action",
+        "n|rel|public.assistant_action",
+        "n|type|public.assistant_action",
+        "n|rel|public.assistant_action_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.assistant_action_state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_message"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_message",
+        "n|tbl|public.assistant_message",
+        "e|tbl|public.assistant_message",
+        "n|rel|public.assistant_message",
+        "n|type|public.assistant_message",
+        "n|rel|public.assistant_message_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_notes"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_notes",
+        "n|tbl|public.assistant_notes",
+        "e|tbl|public.assistant_notes",
+        "n|rel|public.assistant_notes",
+        "n|type|public.assistant_notes",
+        "n|rel|public.assistant_notes_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_run"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_run",
+        "n|tbl|public.assistant_run",
+        "e|tbl|public.assistant_run",
+        "n|rel|public.assistant_run",
+        "n|type|public.assistant_run",
+        "n|rel|public.assistant_run_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.assistant_run_state",
+        "n|enum|public.assistant_run_failure"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_settings"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_settings",
+        "n|tbl|public.assistant_settings",
+        "e|tbl|public.assistant_settings",
+        "n|rel|public.assistant_settings",
+        "n|type|public.assistant_settings",
+        "n|rel|public.assistant_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.assistant_color",
+        "n|enum|public.assistant_face",
+        "n|enum|public.assistant_tone",
+        "n|enum|public.assistant_answer_length"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_tool_call"
+      ],
+      "writes": [
+        "s|tbl|public.assistant_tool_call",
+        "n|tbl|public.assistant_tool_call",
+        "e|tbl|public.assistant_tool_call",
+        "n|rel|public.assistant_tool_call",
+        "n|type|public.assistant_tool_call",
+        "n|rel|public.assistant_tool_call_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.assistant_tool"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "edition"
+      ],
+      "writes": [
+        "s|tbl|public.edition",
+        "n|tbl|public.edition",
+        "e|tbl|public.edition",
+        "n|rel|public.edition",
+        "n|type|public.edition",
+        "n|rel|public.edition_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "work"
+      ],
+      "writes": [
+        "s|tbl|public.work",
+        "n|tbl|public.work",
+        "e|tbl|public.work",
+        "n|rel|public.work",
+        "n|type|public.work",
+        "n|rel|public.work_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "friendship"
+      ],
+      "writes": [
+        "s|tbl|public.friendship",
+        "n|tbl|public.friendship",
+        "e|tbl|public.friendship",
+        "n|rel|public.friendship",
+        "n|type|public.friendship",
+        "n|rel|public.friendship_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "review"
+      ],
+      "writes": [
+        "s|tbl|public.review",
+        "n|tbl|public.review",
+        "e|tbl|public.review",
+        "n|rel|public.review",
+        "n|type|public.review",
+        "n|rel|public.review_pkey",
+        "n|rel|public.review_user_work"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.review_state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "review_report"
+      ],
+      "writes": [
+        "s|tbl|public.review_report",
+        "n|tbl|public.review_report",
+        "e|tbl|public.review_report",
+        "n|rel|public.review_report",
+        "n|type|public.review_report",
+        "n|rel|public.review_report_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "review_vote"
+      ],
+      "writes": [
+        "s|tbl|public.review_vote",
+        "n|tbl|public.review_vote",
+        "e|tbl|public.review_vote",
+        "n|rel|public.review_vote",
+        "n|type|public.review_vote",
+        "n|rel|public.review_vote_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "account"
+      ],
+      "writes": [
+        "s|tbl|public.account",
+        "n|tbl|public.account",
+        "e|tbl|public.account",
+        "n|rel|public.account",
+        "n|type|public.account",
+        "n|rel|public.account_pkey",
+        "n|rel|public.account_provider_identity"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "session"
+      ],
+      "writes": [
+        "s|tbl|public.session",
+        "n|tbl|public.session",
+        "e|tbl|public.session",
+        "n|rel|public.session",
+        "n|type|public.session",
+        "n|rel|public.session_pkey",
+        "n|rel|public.session_token_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "user"
+      ],
+      "writes": [
+        "s|tbl|public.user",
+        "n|tbl|public.user",
+        "e|tbl|public.user",
+        "n|rel|public.user",
+        "n|type|public.user",
+        "n|rel|public.user_pkey",
+        "n|rel|public.user_email_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "verification"
+      ],
+      "writes": [
+        "s|tbl|public.verification",
+        "n|tbl|public.verification",
+        "e|tbl|public.verification",
+        "n|rel|public.verification",
+        "n|type|public.verification",
+        "n|rel|public.verification_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "interaction"
+      ],
+      "writes": [
+        "s|tbl|public.interaction",
+        "n|tbl|public.interaction",
+        "e|tbl|public.interaction",
+        "n|rel|public.interaction",
+        "n|type|public.interaction",
+        "n|rel|public.interaction_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.interaction_kind",
+        "n|enum|public.interaction_origin"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "library_entry"
+      ],
+      "writes": [
+        "s|tbl|public.library_entry",
+        "n|tbl|public.library_entry",
+        "e|tbl|public.library_entry",
+        "n|rel|public.library_entry",
+        "n|type|public.library_entry",
+        "n|rel|public.library_entry_pkey",
+        "n|rel|public.library_entry_user_work"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.reading_state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "favorite_work"
+      ],
+      "writes": [
+        "s|tbl|public.favorite_work",
+        "n|tbl|public.favorite_work",
+        "e|tbl|public.favorite_work",
+        "n|rel|public.favorite_work",
+        "n|type|public.favorite_work",
+        "n|rel|public.favorite_work_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "preferences"
+      ],
+      "writes": [
+        "s|tbl|public.preferences",
+        "n|tbl|public.preferences",
+        "e|tbl|public.preferences",
+        "n|rel|public.preferences",
+        "n|type|public.preferences",
+        "n|rel|public.preferences_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "bookmark"
+      ],
+      "writes": [
+        "s|tbl|public.bookmark",
+        "n|tbl|public.bookmark",
+        "e|tbl|public.bookmark",
+        "n|rel|public.bookmark",
+        "n|type|public.bookmark",
+        "n|rel|public.bookmark_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "personal_document"
+      ],
+      "writes": [
+        "s|tbl|public.personal_document",
+        "n|tbl|public.personal_document",
+        "e|tbl|public.personal_document",
+        "n|rel|public.personal_document",
+        "n|type|public.personal_document",
+        "n|rel|public.personal_document_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.personal_document_format",
+        "n|enum|public.personal_document_state"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "reader_question"
+      ],
+      "writes": [
+        "s|tbl|public.reader_question",
+        "n|tbl|public.reader_question",
+        "e|tbl|public.reader_question",
+        "n|rel|public.reader_question",
+        "n|type|public.reader_question",
+        "n|rel|public.reader_question_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "reader_settings"
+      ],
+      "writes": [
+        "s|tbl|public.reader_settings",
+        "n|tbl|public.reader_settings",
+        "e|tbl|public.reader_settings",
+        "n|rel|public.reader_settings",
+        "n|type|public.reader_settings",
+        "n|rel|public.reader_settings_pkey"
+      ],
+      "reads": [
+        "n|sch|public",
+        "n|enum|public.reader_theme",
+        "n|enum|public.reader_font",
+        "n|enum|public.reader_flow"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "reader_text"
+      ],
+      "writes": [
+        "s|tbl|public.reader_text",
+        "n|tbl|public.reader_text",
+        "e|tbl|public.reader_text",
+        "n|rel|public.reader_text",
+        "n|type|public.reader_text",
+        "n|rel|public.reader_text_pkey",
+        "n|rel|public.reader_text_edition_id_key",
+        "n|rel|public.reader_text_document_id_key"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "reading_position"
+      ],
+      "writes": [
+        "s|tbl|public.reading_position",
+        "n|tbl|public.reading_position",
+        "e|tbl|public.reading_position",
+        "n|rel|public.reading_position",
+        "n|type|public.reading_position",
+        "n|rel|public.reading_position_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_table",
+      "statementTarget": [
+        "table",
+        "public",
+        "operation_receipt"
+      ],
+      "writes": [
+        "s|tbl|public.operation_receipt",
+        "n|tbl|public.operation_receipt",
+        "e|tbl|public.operation_receipt",
+        "n|rel|public.operation_receipt",
+        "n|type|public.operation_receipt",
+        "n|rel|public.operation_receipt_pkey"
+      ],
+      "reads": [
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_action",
+        "assistant_action_run_idx"
+      ],
+      "writes": [
+        "s|idx|public.assistant_action_run_idx",
+        "n|idx|public.assistant_action_run_idx",
+        "e|idx|public.assistant_action_run_idx",
+        "n|rel|public.assistant_action_run_idx"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_action",
+        "n|sch|public",
+        "n|col|public.assistant_action.run_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_message",
+        "assistant_message_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.assistant_message_user_idx",
+        "n|idx|public.assistant_message_user_idx",
+        "e|idx|public.assistant_message_user_idx",
+        "n|rel|public.assistant_message_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_message",
+        "n|sch|public",
+        "n|col|public.assistant_message.user_id",
+        "n|col|public.assistant_message.sent_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_notes",
+        "assistant_notes_run_idx"
+      ],
+      "writes": [
+        "s|idx|public.assistant_notes_run_idx",
+        "n|idx|public.assistant_notes_run_idx",
+        "e|idx|public.assistant_notes_run_idx",
+        "n|rel|public.assistant_notes_run_idx"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_notes",
+        "n|sch|public",
+        "n|col|public.assistant_notes.run_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_run",
+        "assistant_run_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.assistant_run_user_idx",
+        "n|idx|public.assistant_run_user_idx",
+        "e|idx|public.assistant_run_user_idx",
+        "n|rel|public.assistant_run_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_run",
+        "n|sch|public",
+        "n|col|public.assistant_run.user_id",
+        "n|col|public.assistant_run.created_at",
+        "n|col|public.assistant_run.id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_run",
+        "assistant_run_active"
+      ],
+      "writes": [
+        "s|idx|public.assistant_run_active",
+        "n|idx|public.assistant_run_active",
+        "e|idx|public.assistant_run_active",
+        "n|rel|public.assistant_run_active"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_run",
+        "n|sch|public",
+        "n|col|public.assistant_run.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "assistant_tool_call",
+        "assistant_tool_call_run_idx"
+      ],
+      "writes": [
+        "s|idx|public.assistant_tool_call_run_idx",
+        "n|idx|public.assistant_tool_call_run_idx",
+        "e|idx|public.assistant_tool_call_run_idx",
+        "n|rel|public.assistant_tool_call_run_idx"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_tool_call",
+        "n|sch|public",
+        "n|col|public.assistant_tool_call.run_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "edition",
+        "edition_work_idx"
+      ],
+      "writes": [
+        "s|idx|public.edition_work_idx",
+        "n|idx|public.edition_work_idx",
+        "e|idx|public.edition_work_idx",
+        "n|rel|public.edition_work_idx"
+      ],
+      "reads": [
+        "n|tbl|public.edition",
+        "n|sch|public",
+        "n|col|public.edition.work_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "work",
+        "work_search_idx"
+      ],
+      "writes": [
+        "s|idx|public.work_search_idx",
+        "n|idx|public.work_search_idx",
+        "e|idx|public.work_search_idx",
+        "n|rel|public.work_search_idx"
+      ],
+      "reads": [
+        "n|tbl|public.work",
+        "n|sch|public",
+        "n|col|public.work.search"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "friendship",
+        "friendship_pair"
+      ],
+      "writes": [
+        "s|idx|public.friendship_pair",
+        "n|idx|public.friendship_pair",
+        "e|idx|public.friendship_pair",
+        "n|rel|public.friendship_pair"
+      ],
+      "reads": [
+        "n|tbl|public.friendship",
+        "n|sch|public"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "friendship",
+        "friendship_addressee_idx"
+      ],
+      "writes": [
+        "s|idx|public.friendship_addressee_idx",
+        "n|idx|public.friendship_addressee_idx",
+        "e|idx|public.friendship_addressee_idx",
+        "n|rel|public.friendship_addressee_idx"
+      ],
+      "reads": [
+        "n|tbl|public.friendship",
+        "n|sch|public",
+        "n|col|public.friendship.addressee_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "review",
+        "review_work_idx"
+      ],
+      "writes": [
+        "s|idx|public.review_work_idx",
+        "n|idx|public.review_work_idx",
+        "e|idx|public.review_work_idx",
+        "n|rel|public.review_work_idx"
+      ],
+      "reads": [
+        "n|tbl|public.review",
+        "n|sch|public",
+        "n|col|public.review.work_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "review_report",
+        "review_report_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.review_report_user_idx",
+        "n|idx|public.review_report_user_idx",
+        "e|idx|public.review_report_user_idx",
+        "n|rel|public.review_report_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.review_report",
+        "n|sch|public",
+        "n|col|public.review_report.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "review_vote",
+        "review_vote_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.review_vote_user_idx",
+        "n|idx|public.review_vote_user_idx",
+        "e|idx|public.review_vote_user_idx",
+        "n|rel|public.review_vote_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.review_vote",
+        "n|sch|public",
+        "n|col|public.review_vote.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "account",
+        "account_userId_idx"
+      ],
+      "writes": [
+        "s|idx|public.account_userId_idx",
+        "n|idx|public.account_userId_idx",
+        "e|idx|public.account_userId_idx",
+        "n|rel|public.account_userId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.account",
+        "n|sch|public",
+        "n|col|public.account.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "session",
+        "session_userId_idx"
+      ],
+      "writes": [
+        "s|idx|public.session_userId_idx",
+        "n|idx|public.session_userId_idx",
+        "e|idx|public.session_userId_idx",
+        "n|rel|public.session_userId_idx"
+      ],
+      "reads": [
+        "n|tbl|public.session",
+        "n|sch|public",
+        "n|col|public.session.user_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "verification",
+        "verification_identifier_idx"
+      ],
+      "writes": [
+        "s|idx|public.verification_identifier_idx",
+        "n|idx|public.verification_identifier_idx",
+        "e|idx|public.verification_identifier_idx",
+        "n|rel|public.verification_identifier_idx"
+      ],
+      "reads": [
+        "n|tbl|public.verification",
+        "n|sch|public",
+        "n|col|public.verification.identifier"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "interaction",
+        "interaction_user_work_idx"
+      ],
+      "writes": [
+        "s|idx|public.interaction_user_work_idx",
+        "n|idx|public.interaction_user_work_idx",
+        "e|idx|public.interaction_user_work_idx",
+        "n|rel|public.interaction_user_work_idx"
+      ],
+      "reads": [
+        "n|tbl|public.interaction",
+        "n|sch|public",
+        "n|col|public.interaction.user_id",
+        "n|col|public.interaction.work_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "bookmark",
+        "bookmark_user_text_idx"
+      ],
+      "writes": [
+        "s|idx|public.bookmark_user_text_idx",
+        "n|idx|public.bookmark_user_text_idx",
+        "e|idx|public.bookmark_user_text_idx",
+        "n|rel|public.bookmark_user_text_idx"
+      ],
+      "reads": [
+        "n|tbl|public.bookmark",
+        "n|sch|public",
+        "n|col|public.bookmark.user_id",
+        "n|col|public.bookmark.text_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "bookmark",
+        "bookmark_text_idx"
+      ],
+      "writes": [
+        "s|idx|public.bookmark_text_idx",
+        "n|idx|public.bookmark_text_idx",
+        "e|idx|public.bookmark_text_idx",
+        "n|rel|public.bookmark_text_idx"
+      ],
+      "reads": [
+        "n|tbl|public.bookmark",
+        "n|sch|public",
+        "n|col|public.bookmark.text_id"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "personal_document",
+        "personal_document_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.personal_document_user_idx",
+        "n|idx|public.personal_document_user_idx",
+        "e|idx|public.personal_document_user_idx",
+        "n|rel|public.personal_document_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.personal_document",
+        "n|sch|public",
+        "n|col|public.personal_document.user_id",
+        "n|col|public.personal_document.created_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "reader_question",
+        "reader_question_user_idx"
+      ],
+      "writes": [
+        "s|idx|public.reader_question_user_idx",
+        "n|idx|public.reader_question_user_idx",
+        "e|idx|public.reader_question_user_idx",
+        "n|rel|public.reader_question_user_idx"
+      ],
+      "reads": [
+        "n|tbl|public.reader_question",
+        "n|sch|public",
+        "n|col|public.reader_question.user_id",
+        "n|col|public.reader_question.asked_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "reading_position",
+        "reading_position_recent_idx"
+      ],
+      "writes": [
+        "s|idx|public.reading_position_recent_idx",
+        "n|idx|public.reading_position_recent_idx",
+        "e|idx|public.reading_position_recent_idx",
+        "n|rel|public.reading_position_recent_idx"
+      ],
+      "reads": [
+        "n|tbl|public.reading_position",
+        "n|sch|public",
+        "n|col|public.reading_position.user_id",
+        "n|col|public.reading_position.saved_at"
+      ]
+    },
+    {
+      "statementType": "create_index",
+      "statementTarget": [
+        "index",
+        "public",
+        "reading_position",
+        "reading_position_text_idx"
+      ],
+      "writes": [
+        "s|idx|public.reading_position_text_idx",
+        "n|idx|public.reading_position_text_idx",
+        "e|idx|public.reading_position_text_idx",
+        "n|rel|public.reading_position_text_idx"
+      ],
+      "reads": [
+        "n|tbl|public.reading_position",
+        "n|sch|public",
+        "n|col|public.reading_position.text_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_action"
+      ],
+      "writes": [
+        "s|fk|public.assistant_action.assistant_action_run_id_assistant_run_id_fkey",
+        "n|fk|public.assistant_action.assistant_action_run_id_assistant_run_id_fkey",
+        "e|fk|public.assistant_action.assistant_action_run_id_assistant_run_id_fkey",
+        "n|con|public.assistant_action.assistant_action_run_id_assistant_run_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_action",
+        "n|sch|public",
+        "n|tbl|public.assistant_run",
+        "n|sch|public",
+        "n|col|public.assistant_action.run_id",
+        "n|col|public.assistant_run.id",
+        "e|uniqueness|public.assistant_run.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_message"
+      ],
+      "writes": [
+        "s|fk|public.assistant_message.assistant_message_user_id_user_id_fkey",
+        "n|fk|public.assistant_message.assistant_message_user_id_user_id_fkey",
+        "e|fk|public.assistant_message.assistant_message_user_id_user_id_fkey",
+        "n|con|public.assistant_message.assistant_message_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_message",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.assistant_message.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_notes"
+      ],
+      "writes": [
+        "s|fk|public.assistant_notes.assistant_notes_user_id_user_id_fkey",
+        "n|fk|public.assistant_notes.assistant_notes_user_id_user_id_fkey",
+        "e|fk|public.assistant_notes.assistant_notes_user_id_user_id_fkey",
+        "n|con|public.assistant_notes.assistant_notes_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_notes",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.assistant_notes.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_notes"
+      ],
+      "writes": [
+        "s|fk|public.assistant_notes.assistant_notes_run_id_assistant_run_id_fkey",
+        "n|fk|public.assistant_notes.assistant_notes_run_id_assistant_run_id_fkey",
+        "e|fk|public.assistant_notes.assistant_notes_run_id_assistant_run_id_fkey",
+        "n|con|public.assistant_notes.assistant_notes_run_id_assistant_run_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_notes",
+        "n|sch|public",
+        "n|tbl|public.assistant_run",
+        "n|sch|public",
+        "n|col|public.assistant_notes.run_id",
+        "n|col|public.assistant_run.id",
+        "e|uniqueness|public.assistant_run.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_run"
+      ],
+      "writes": [
+        "s|fk|public.assistant_run.assistant_run_user_id_user_id_fkey",
+        "n|fk|public.assistant_run.assistant_run_user_id_user_id_fkey",
+        "e|fk|public.assistant_run.assistant_run_user_id_user_id_fkey",
+        "n|con|public.assistant_run.assistant_run_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_run",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.assistant_run.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_settings"
+      ],
+      "writes": [
+        "s|fk|public.assistant_settings.assistant_settings_user_id_user_id_fkey",
+        "n|fk|public.assistant_settings.assistant_settings_user_id_user_id_fkey",
+        "e|fk|public.assistant_settings.assistant_settings_user_id_user_id_fkey",
+        "n|con|public.assistant_settings.assistant_settings_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_settings",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.assistant_settings.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "assistant_tool_call"
+      ],
+      "writes": [
+        "s|fk|public.assistant_tool_call.assistant_tool_call_run_id_assistant_run_id_fkey",
+        "n|fk|public.assistant_tool_call.assistant_tool_call_run_id_assistant_run_id_fkey",
+        "e|fk|public.assistant_tool_call.assistant_tool_call_run_id_assistant_run_id_fkey",
+        "n|con|public.assistant_tool_call.assistant_tool_call_run_id_assistant_run_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.assistant_tool_call",
+        "n|sch|public",
+        "n|tbl|public.assistant_run",
+        "n|sch|public",
+        "n|col|public.assistant_tool_call.run_id",
+        "n|col|public.assistant_run.id",
+        "e|uniqueness|public.assistant_run.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "edition"
+      ],
+      "writes": [
+        "s|fk|public.edition.edition_work_id_work_id_fkey",
+        "n|fk|public.edition.edition_work_id_work_id_fkey",
+        "e|fk|public.edition.edition_work_id_work_id_fkey",
+        "n|con|public.edition.edition_work_id_work_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.edition",
+        "n|sch|public",
+        "n|tbl|public.work",
+        "n|sch|public",
+        "n|col|public.edition.work_id",
+        "n|col|public.work.id",
+        "e|uniqueness|public.work.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "friendship"
+      ],
+      "writes": [
+        "s|fk|public.friendship.friendship_requester_id_user_id_fkey",
+        "n|fk|public.friendship.friendship_requester_id_user_id_fkey",
+        "e|fk|public.friendship.friendship_requester_id_user_id_fkey",
+        "n|con|public.friendship.friendship_requester_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.friendship",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.friendship.requester_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "friendship"
+      ],
+      "writes": [
+        "s|fk|public.friendship.friendship_addressee_id_user_id_fkey",
+        "n|fk|public.friendship.friendship_addressee_id_user_id_fkey",
+        "e|fk|public.friendship.friendship_addressee_id_user_id_fkey",
+        "n|con|public.friendship.friendship_addressee_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.friendship",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.friendship.addressee_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "review"
+      ],
+      "writes": [
+        "s|fk|public.review.review_user_id_user_id_fkey",
+        "n|fk|public.review.review_user_id_user_id_fkey",
+        "e|fk|public.review.review_user_id_user_id_fkey",
+        "n|con|public.review.review_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.review",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.review.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "review"
+      ],
+      "writes": [
+        "s|fk|public.review.review_work_id_work_id_fkey",
+        "n|fk|public.review.review_work_id_work_id_fkey",
+        "e|fk|public.review.review_work_id_work_id_fkey",
+        "n|con|public.review.review_work_id_work_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.review",
+        "n|sch|public",
+        "n|tbl|public.work",
+        "n|sch|public",
+        "n|col|public.review.work_id",
+        "n|col|public.work.id",
+        "e|uniqueness|public.work.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "review_report"
+      ],
+      "writes": [
+        "s|fk|public.review_report.review_report_author_id_user_id_fkey",
+        "n|fk|public.review_report.review_report_author_id_user_id_fkey",
+        "e|fk|public.review_report.review_report_author_id_user_id_fkey",
+        "n|con|public.review_report.review_report_author_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.review_report",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.review_report.author_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "review_report"
+      ],
+      "writes": [
+        "s|fk|public.review_report.review_report_work_id_work_id_fkey",
+        "n|fk|public.review_report.review_report_work_id_work_id_fkey",
+        "e|fk|public.review_report.review_report_work_id_work_id_fkey",
+        "n|con|public.review_report.review_report_work_id_work_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.review_report",
+        "n|sch|public",
+        "n|tbl|public.work",
+        "n|sch|public",
+        "n|col|public.review_report.work_id",
+        "n|col|public.work.id",
+        "e|uniqueness|public.work.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "review_report"
+      ],
+      "writes": [
+        "s|fk|public.review_report.review_report_user_id_user_id_fkey",
+        "n|fk|public.review_report.review_report_user_id_user_id_fkey",
+        "e|fk|public.review_report.review_report_user_id_user_id_fkey",
+        "n|con|public.review_report.review_report_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.review_report",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.review_report.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "review_vote"
+      ],
+      "writes": [
+        "s|fk|public.review_vote.review_vote_review_id_review_id_fkey",
+        "n|fk|public.review_vote.review_vote_review_id_review_id_fkey",
+        "e|fk|public.review_vote.review_vote_review_id_review_id_fkey",
+        "n|con|public.review_vote.review_vote_review_id_review_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.review_vote",
+        "n|sch|public",
+        "n|tbl|public.review",
+        "n|sch|public",
+        "n|col|public.review_vote.review_id",
+        "n|col|public.review.id",
+        "e|uniqueness|public.review.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "review_vote"
+      ],
+      "writes": [
+        "s|fk|public.review_vote.review_vote_user_id_user_id_fkey",
+        "n|fk|public.review_vote.review_vote_user_id_user_id_fkey",
+        "e|fk|public.review_vote.review_vote_user_id_user_id_fkey",
+        "n|con|public.review_vote.review_vote_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.review_vote",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.review_vote.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "account"
+      ],
+      "writes": [
+        "s|fk|public.account.account_user_id_user_id_fkey",
+        "n|fk|public.account.account_user_id_user_id_fkey",
+        "e|fk|public.account.account_user_id_user_id_fkey",
+        "n|con|public.account.account_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.account",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.account.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "session"
+      ],
+      "writes": [
+        "s|fk|public.session.session_user_id_user_id_fkey",
+        "n|fk|public.session.session_user_id_user_id_fkey",
+        "e|fk|public.session.session_user_id_user_id_fkey",
+        "n|con|public.session.session_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.session",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.session.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "interaction"
+      ],
+      "writes": [
+        "s|fk|public.interaction.interaction_user_id_user_id_fkey",
+        "n|fk|public.interaction.interaction_user_id_user_id_fkey",
+        "e|fk|public.interaction.interaction_user_id_user_id_fkey",
+        "n|con|public.interaction.interaction_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.interaction",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.interaction.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "interaction"
+      ],
+      "writes": [
+        "s|fk|public.interaction.interaction_work_id_work_id_fkey",
+        "n|fk|public.interaction.interaction_work_id_work_id_fkey",
+        "e|fk|public.interaction.interaction_work_id_work_id_fkey",
+        "n|con|public.interaction.interaction_work_id_work_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.interaction",
+        "n|sch|public",
+        "n|tbl|public.work",
+        "n|sch|public",
+        "n|col|public.interaction.work_id",
+        "n|col|public.work.id",
+        "e|uniqueness|public.work.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "library_entry"
+      ],
+      "writes": [
+        "s|fk|public.library_entry.library_entry_user_id_user_id_fkey",
+        "n|fk|public.library_entry.library_entry_user_id_user_id_fkey",
+        "e|fk|public.library_entry.library_entry_user_id_user_id_fkey",
+        "n|con|public.library_entry.library_entry_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.library_entry",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.library_entry.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "library_entry"
+      ],
+      "writes": [
+        "s|fk|public.library_entry.library_entry_work_id_work_id_fkey",
+        "n|fk|public.library_entry.library_entry_work_id_work_id_fkey",
+        "e|fk|public.library_entry.library_entry_work_id_work_id_fkey",
+        "n|con|public.library_entry.library_entry_work_id_work_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.library_entry",
+        "n|sch|public",
+        "n|tbl|public.work",
+        "n|sch|public",
+        "n|col|public.library_entry.work_id",
+        "n|col|public.work.id",
+        "e|uniqueness|public.work.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "favorite_work"
+      ],
+      "writes": [
+        "s|fk|public.favorite_work.favorite_work_user_id_preferences_user_id_fkey",
+        "n|fk|public.favorite_work.favorite_work_user_id_preferences_user_id_fkey",
+        "e|fk|public.favorite_work.favorite_work_user_id_preferences_user_id_fkey",
+        "n|con|public.favorite_work.favorite_work_user_id_preferences_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.favorite_work",
+        "n|sch|public",
+        "n|tbl|public.preferences",
+        "n|sch|public",
+        "n|col|public.favorite_work.user_id",
+        "n|col|public.preferences.user_id",
+        "e|uniqueness|public.preferences.user_id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "favorite_work"
+      ],
+      "writes": [
+        "s|fk|public.favorite_work.favorite_work_work_id_work_id_fkey",
+        "n|fk|public.favorite_work.favorite_work_work_id_work_id_fkey",
+        "e|fk|public.favorite_work.favorite_work_work_id_work_id_fkey",
+        "n|con|public.favorite_work.favorite_work_work_id_work_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.favorite_work",
+        "n|sch|public",
+        "n|tbl|public.work",
+        "n|sch|public",
+        "n|col|public.favorite_work.work_id",
+        "n|col|public.work.id",
+        "e|uniqueness|public.work.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "preferences"
+      ],
+      "writes": [
+        "s|fk|public.preferences.preferences_user_id_user_id_fkey",
+        "n|fk|public.preferences.preferences_user_id_user_id_fkey",
+        "e|fk|public.preferences.preferences_user_id_user_id_fkey",
+        "n|con|public.preferences.preferences_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.preferences",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.preferences.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "bookmark"
+      ],
+      "writes": [
+        "s|fk|public.bookmark.bookmark_user_id_user_id_fkey",
+        "n|fk|public.bookmark.bookmark_user_id_user_id_fkey",
+        "e|fk|public.bookmark.bookmark_user_id_user_id_fkey",
+        "n|con|public.bookmark.bookmark_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bookmark",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.bookmark.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "bookmark"
+      ],
+      "writes": [
+        "s|fk|public.bookmark.bookmark_text_id_reader_text_id_fkey",
+        "n|fk|public.bookmark.bookmark_text_id_reader_text_id_fkey",
+        "e|fk|public.bookmark.bookmark_text_id_reader_text_id_fkey",
+        "n|con|public.bookmark.bookmark_text_id_reader_text_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.bookmark",
+        "n|sch|public",
+        "n|tbl|public.reader_text",
+        "n|sch|public",
+        "n|col|public.bookmark.text_id",
+        "n|col|public.reader_text.id",
+        "e|uniqueness|public.reader_text.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "personal_document"
+      ],
+      "writes": [
+        "s|fk|public.personal_document.personal_document_user_id_user_id_fkey",
+        "n|fk|public.personal_document.personal_document_user_id_user_id_fkey",
+        "e|fk|public.personal_document.personal_document_user_id_user_id_fkey",
+        "n|con|public.personal_document.personal_document_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.personal_document",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.personal_document.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reader_question"
+      ],
+      "writes": [
+        "s|fk|public.reader_question.reader_question_user_id_user_id_fkey",
+        "n|fk|public.reader_question.reader_question_user_id_user_id_fkey",
+        "e|fk|public.reader_question.reader_question_user_id_user_id_fkey",
+        "n|con|public.reader_question.reader_question_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reader_question",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.reader_question.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reader_settings"
+      ],
+      "writes": [
+        "s|fk|public.reader_settings.reader_settings_user_id_user_id_fkey",
+        "n|fk|public.reader_settings.reader_settings_user_id_user_id_fkey",
+        "e|fk|public.reader_settings.reader_settings_user_id_user_id_fkey",
+        "n|con|public.reader_settings.reader_settings_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reader_settings",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.reader_settings.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reader_text"
+      ],
+      "writes": [
+        "s|fk|public.reader_text.reader_text_edition_id_edition_id_fkey",
+        "n|fk|public.reader_text.reader_text_edition_id_edition_id_fkey",
+        "e|fk|public.reader_text.reader_text_edition_id_edition_id_fkey",
+        "n|con|public.reader_text.reader_text_edition_id_edition_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reader_text",
+        "n|sch|public",
+        "n|tbl|public.edition",
+        "n|sch|public",
+        "n|col|public.reader_text.edition_id",
+        "n|col|public.edition.id",
+        "e|uniqueness|public.edition.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reader_text"
+      ],
+      "writes": [
+        "s|fk|public.reader_text.reader_text_document_id_personal_document_id_fkey",
+        "n|fk|public.reader_text.reader_text_document_id_personal_document_id_fkey",
+        "e|fk|public.reader_text.reader_text_document_id_personal_document_id_fkey",
+        "n|con|public.reader_text.reader_text_document_id_personal_document_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reader_text",
+        "n|sch|public",
+        "n|tbl|public.personal_document",
+        "n|sch|public",
+        "n|col|public.reader_text.document_id",
+        "n|col|public.personal_document.id",
+        "e|uniqueness|public.personal_document.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reading_position"
+      ],
+      "writes": [
+        "s|fk|public.reading_position.reading_position_user_id_user_id_fkey",
+        "n|fk|public.reading_position.reading_position_user_id_user_id_fkey",
+        "e|fk|public.reading_position.reading_position_user_id_user_id_fkey",
+        "n|con|public.reading_position.reading_position_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reading_position",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.reading_position.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "reading_position"
+      ],
+      "writes": [
+        "s|fk|public.reading_position.reading_position_text_id_reader_text_id_fkey",
+        "n|fk|public.reading_position.reading_position_text_id_reader_text_id_fkey",
+        "e|fk|public.reading_position.reading_position_text_id_reader_text_id_fkey",
+        "n|con|public.reading_position.reading_position_text_id_reader_text_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.reading_position",
+        "n|sch|public",
+        "n|tbl|public.reader_text",
+        "n|sch|public",
+        "n|col|public.reading_position.text_id",
+        "n|col|public.reader_text.id",
+        "e|uniqueness|public.reader_text.id"
+      ]
+    },
+    {
+      "statementType": "create_fk",
+      "statementTarget": [
+        "table",
+        "public",
+        "operation_receipt"
+      ],
+      "writes": [
+        "s|fk|public.operation_receipt.operation_receipt_user_id_user_id_fkey",
+        "n|fk|public.operation_receipt.operation_receipt_user_id_user_id_fkey",
+        "e|fk|public.operation_receipt.operation_receipt_user_id_user_id_fkey",
+        "n|con|public.operation_receipt.operation_receipt_user_id_user_id_fkey"
+      ],
+      "reads": [
+        "n|tbl|public.operation_receipt",
+        "n|sch|public",
+        "n|tbl|public.user",
+        "n|sch|public",
+        "n|col|public.operation_receipt.user_id",
+        "n|col|public.user.id",
+        "e|uniqueness|public.user.id"
+      ]
+    }
+  ],
+  "ddl": [
+    {
+      "schema": "public",
+      "name": "assistant_action",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_message",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_notes",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_run",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_settings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_tool_call",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "edition",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "work",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "friendship",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "review",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "review_report",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "review_vote",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "account",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "session",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "user",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "verification",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "interaction",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "library_entry",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "favorite_work",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "preferences",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "bookmark",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "personal_document",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "reader_question",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "reader_settings",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "reader_text",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "reading_position",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "operation_receipt",
+      "isRlsEnabled": false,
+      "entityType": "tables"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_action_state",
+      "values": [
+        "proposed",
+        "executed",
+        "already_present",
+        "rejected",
+        "expired",
+        "failed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_answer_length",
+      "values": [
+        "short",
+        "balanced",
+        "detailed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_color",
+      "values": [
+        "blue",
+        "violet",
+        "pink",
+        "red",
+        "orange",
+        "green",
+        "teal",
+        "graphite"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_face",
+      "values": [
+        "smile",
+        "calm",
+        "curious",
+        "wink",
+        "sleepy",
+        "glasses"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_tone",
+      "values": [
+        "friendly",
+        "direct",
+        "literary",
+        "playful"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_run_failure",
+      "values": [
+        "stopped",
+        "expired",
+        "timeout",
+        "quota",
+        "unavailable",
+        "output_limit",
+        "context_limit",
+        "tool_limit",
+        "step_limit"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_run_state",
+      "values": [
+        "active",
+        "completed",
+        "interrupted",
+        "failed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "assistant_tool",
+      "values": [
+        "searchBooks",
+        "getBookDetails",
+        "getMyLibrary",
+        "getMyPreferences",
+        "getRecommendations",
+        "proposeLibraryChange",
+        "proposePreferencesChange"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "review_state",
+      "values": [
+        "completed",
+        "abandoned"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "interaction_kind",
+      "values": [
+        "wishlist",
+        "reading",
+        "completed",
+        "abandoned",
+        "rating",
+        "removed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "interaction_origin",
+      "values": [
+        "reader",
+        "assistant"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "reading_state",
+      "values": [
+        "wishlist",
+        "reading",
+        "completed",
+        "abandoned"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "personal_document_format",
+      "values": [
+        "epub",
+        "txt",
+        "pdf"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "personal_document_state",
+      "values": [
+        "queued",
+        "processing",
+        "ready",
+        "failed"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "reader_flow",
+      "values": [
+        "paginated",
+        "spread",
+        "scrolled"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "reader_font",
+      "values": [
+        "serif",
+        "sans"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "name": "reader_theme",
+      "values": [
+        "system",
+        "light",
+        "sepia",
+        "dark"
+      ],
+      "entityType": "enums"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "run_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "state",
+      "type": "assistant_action_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'proposed'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "change",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "summary",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_message",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "assistant_message_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_message",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_message",
+      "name": "sent_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_notes",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_notes",
+      "name": "text",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_notes",
+      "name": "run_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "state",
+      "type": "assistant_run_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'active'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "failure",
+      "type": "assistant_run_failure",
+      "typeSchema": "public",
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "input",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "output",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "''",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "recommendations",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'[]'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "steps",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "tool_calls",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "0",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "color",
+      "type": "assistant_color",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "face",
+      "type": "assistant_face",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "tone",
+      "type": "assistant_tone",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "length",
+      "type": "assistant_answer_length",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "avoid_spoilers",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "reader_name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "wishes",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "assistant_tool_call_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "run_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "name",
+      "type": "assistant_tool",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "input",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "result",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "work_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "language",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "isbn",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "pages",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "source_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "publisher",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "license_url",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "rights_note",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "epub_sha256",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "cover_sha256",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "published",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "work",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "work",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "work",
+      "name": "authors",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "work",
+      "name": "genres",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "work",
+      "name": "year",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "work",
+      "name": "search",
+      "type": "tsvector",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "requester_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "addressee_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "is_accepted",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "work_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "rating",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "state",
+      "type": "review_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "body",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "has_spoilers",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "revision",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review_report",
+      "name": "author_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review_report",
+      "name": "work_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review_report",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review_vote",
+      "name": "review_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "review_vote",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "provider_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "access_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "refresh_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "id_token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "access_token_expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "refresh_token_expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "scope",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "password",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "token",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "ip_address",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "user_agent",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "name",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "email",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "email_verified",
+      "type": "boolean",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "false",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "image",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "identifier",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "value",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "expires_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "interaction_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "work_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "kind",
+      "type": "interaction_kind",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "value",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "origin",
+      "type": "interaction_origin",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "work_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "state",
+      "type": "reading_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "rating",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "revision",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "favorite_work",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "favorite_work",
+      "name": "work_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "favorite_work",
+      "name": "position",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "preferences",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "preferences",
+      "name": "genres",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 1,
+      "default": "'{}'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "preferences",
+      "name": "revision",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "gen_random_uuid()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "text_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "section",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "start",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "end",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "quote",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "note",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "revision",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "title",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "author",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "cover",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "format",
+      "type": "personal_document_format",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "state",
+      "type": "personal_document_state",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": "'queued'",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "attempt_id",
+      "type": "uuid",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "failure",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "updated_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_question",
+      "name": "id",
+      "type": "bigint",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": {
+        "type": "always",
+        "name": "reader_question_id_seq",
+        "increment": "1",
+        "startWith": "1",
+        "minValue": "1",
+        "maxValue": "9223372036854775807",
+        "cache": 1,
+        "cycle": false
+      },
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_question",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_question",
+      "name": "asked_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_settings",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_settings",
+      "name": "theme",
+      "type": "reader_theme",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_settings",
+      "name": "font",
+      "type": "reader_font",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_settings",
+      "name": "font_size",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_settings",
+      "name": "line_height",
+      "type": "double precision",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_settings",
+      "name": "flow",
+      "type": "reader_flow",
+      "typeSchema": "public",
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "edition_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "document_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "digest",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "text_digest",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "outline",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "text_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "section",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "offset",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "progress",
+      "type": "double precision",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "revision",
+      "type": "integer",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "1",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "saved_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "operation_receipt",
+      "name": "user_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "operation_receipt",
+      "name": "operation_id",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "operation_receipt",
+      "name": "fingerprint",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "operation_receipt",
+      "name": "result",
+      "type": "jsonb",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "operation_receipt",
+      "name": "created_at",
+      "type": "timestamp with time zone",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "assistant_action_run_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_message",
+      "name": "assistant_message_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "sent_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_notes",
+      "name": "assistant_notes_run_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "assistant_run_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "assistant_run_active",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": "\"state\" = 'active'",
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "assistant_tool_call_run_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "run_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "edition_work_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "work_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "work",
+      "name": "work_search_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "search",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "gin",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "friendship_pair",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "least(\"requester_id\", \"addressee_id\")",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "greatest(\"requester_id\", \"addressee_id\")",
+          "isExpression": true,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": true,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "friendship_addressee_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "addressee_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "review_work_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "work_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "review_report",
+      "name": "review_report_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "review_vote",
+      "name": "review_vote_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_userId_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_userId_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "verification_identifier_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "identifier",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "interaction_user_work_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "work_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "bookmark_user_text_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "text_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "bookmark_text_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "text_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "personal_document_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "created_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "reader_question",
+      "name": "reader_question_user_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "asked_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "reading_position_recent_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "user_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        },
+        {
+          "value": "saved_at",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "reading_position_text_idx",
+      "nameExplicit": true,
+      "columns": [
+        {
+          "value": "text_id",
+          "isExpression": false,
+          "asc": true,
+          "nullsFirst": false,
+          "opclass": null
+        }
+      ],
+      "isUnique": false,
+      "where": null,
+      "with": "",
+      "method": "btree",
+      "entityType": "indexes"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "assistant_action_run_id_assistant_run_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "run_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "assistant_run",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_message",
+      "name": "assistant_message_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_notes",
+      "name": "assistant_notes_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_notes",
+      "name": "assistant_notes_run_id_assistant_run_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "run_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "assistant_run",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "assistant_run_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "assistant_settings_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "assistant_tool_call_run_id_assistant_run_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "run_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "assistant_run",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "edition_work_id_work_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "work_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "work",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "friendship_requester_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "requester_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "friendship_addressee_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "addressee_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "review_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "review_work_id_work_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "work_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "work",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "review_report",
+      "name": "review_report_author_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "author_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "review_report",
+      "name": "review_report_work_id_work_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "work_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "work",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "review_report",
+      "name": "review_report_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "review_vote",
+      "name": "review_vote_review_id_review_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "review_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "review",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "review_vote",
+      "name": "review_vote_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "interaction_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "interaction_work_id_work_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "work_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "work",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "library_entry_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "library_entry_work_id_work_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "work_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "work",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "favorite_work",
+      "name": "favorite_work_user_id_preferences_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "preferences",
+      "columnsTo": [
+        "user_id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "favorite_work",
+      "name": "favorite_work_work_id_work_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "work_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "work",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "preferences",
+      "name": "preferences_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "bookmark_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "bookmark_text_id_reader_text_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "text_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "reader_text",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "personal_document_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reader_question",
+      "name": "reader_question_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reader_settings",
+      "name": "reader_settings_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "reader_text_edition_id_edition_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "edition_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "edition",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "NO ACTION",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "reader_text_document_id_personal_document_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "document_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "personal_document",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "reading_position_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "reading_position_text_id_reader_text_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "text_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "reader_text",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "operation_receipt",
+      "name": "operation_receipt_user_id_user_id_fkey",
+      "nameExplicit": false,
+      "columns": [
+        "user_id"
+      ],
+      "schemaTo": "public",
+      "tableTo": "user",
+      "columnsTo": [
+        "id"
+      ],
+      "onUpdate": "NO ACTION",
+      "onDelete": "CASCADE",
+      "entityType": "fks"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "friendship_pkey",
+      "columns": [
+        "requester_id",
+        "addressee_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "review_report",
+      "name": "review_report_pkey",
+      "columns": [
+        "author_id",
+        "work_id",
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "review_vote",
+      "name": "review_vote_pkey",
+      "columns": [
+        "review_id",
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "favorite_work",
+      "name": "favorite_work_pkey",
+      "columns": [
+        "user_id",
+        "work_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "reading_position_pkey",
+      "columns": [
+        "user_id",
+        "text_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "operation_receipt",
+      "name": "operation_receipt_pkey",
+      "columns": [
+        "user_id",
+        "operation_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_action",
+      "name": "assistant_action_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_message",
+      "name": "assistant_message_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_notes",
+      "name": "assistant_notes_pkey",
+      "columns": [
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_run",
+      "name": "assistant_run_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_settings",
+      "name": "assistant_settings_pkey",
+      "columns": [
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "assistant_tool_call",
+      "name": "assistant_tool_call_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "edition",
+      "name": "edition_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "work",
+      "name": "work_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "review_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "user_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "verification",
+      "name": "verification_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "interaction_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "library_entry_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "preferences",
+      "name": "preferences_pkey",
+      "columns": [
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "bookmark_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "personal_document",
+      "name": "personal_document_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "reader_question",
+      "name": "reader_question_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "reader_settings",
+      "name": "reader_settings_pkey",
+      "columns": [
+        "user_id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "reader_text_pkey",
+      "columns": [
+        "id"
+      ],
+      "nameExplicit": false,
+      "entityType": "pks"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "review_user_work",
+      "nameExplicit": true,
+      "columns": [
+        "user_id",
+        "work_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "account",
+      "name": "account_provider_identity",
+      "nameExplicit": true,
+      "columns": [
+        "provider_id",
+        "account_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "library_entry_user_work",
+      "nameExplicit": true,
+      "columns": [
+        "user_id",
+        "work_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "session",
+      "name": "session_token_key",
+      "nameExplicit": false,
+      "columns": [
+        "token"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "user",
+      "name": "user_email_key",
+      "nameExplicit": false,
+      "columns": [
+        "email"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "reader_text_edition_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "edition_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "reader_text_document_id_key",
+      "nameExplicit": false,
+      "columns": [
+        "document_id"
+      ],
+      "nullsNotDistinct": false,
+      "entityType": "uniques"
+    },
+    {
+      "schema": "public",
+      "table": "friendship",
+      "name": "friendship_not_self",
+      "value": "\"requester_id\" <> \"addressee_id\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "review",
+      "name": "review_rating",
+      "value": "\"rating\" between 1 and 5",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "interaction",
+      "name": "interaction_value",
+      "value": "\"value\" between 1 and 5",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "library_entry",
+      "name": "library_entry_rating",
+      "value": "\"rating\" between 1 and 5",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "bookmark",
+      "name": "bookmark_range",
+      "value": "\"start\" < \"end\"",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "reader_text",
+      "name": "reader_text_source",
+      "value": "num_nonnulls(\"edition_id\", \"document_id\") = 1",
+      "entityType": "checks"
+    },
+    {
+      "schema": "public",
+      "table": "reading_position",
+      "name": "reading_position_progress",
+      "value": "\"progress\" between 0 and 1",
+      "entityType": "checks"
+    }
+  ]
+}
