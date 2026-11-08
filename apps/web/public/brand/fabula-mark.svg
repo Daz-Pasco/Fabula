@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Fabula</title>
+  <path
+    d="M8 20H12V50H46V54H8V20Z"
+    fill="#174E9E"
+  />
+  <path
+    d="M17 8H42L56 22V45H17V8Z"
+    fill="#2563EA"
+  />
+  <path
+    d="M42 8V22H56L42 8Z"
+    fill="#CFE6FF"
+  />
+  <path
+    d="M27 20H43V25.5H33.5V30.5H41.5V35.5H33.5V41H27V20Z"
+    fill="#FFFFFF"
+  />
+</svg>
