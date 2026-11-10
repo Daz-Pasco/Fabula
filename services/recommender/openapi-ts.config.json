@@ -1,0 +1,8 @@
+{
+  "input": "services/recommender/openapi.json",
+  "output": "packages/api/src/integrations/recommender/generated",
+  "plugins": [
+    { "name": "@hey-api/typescript", "comments": false },
+    { "name": "zod", "comments": false }
+  ]
+}
