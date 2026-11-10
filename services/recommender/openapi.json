@@ -1,0 +1,346 @@
+{
+  "components": {
+    "schemas": {
+      "Coverage": {
+        "properties": {
+          "candidates": {
+            "minimum": 0.0,
+            "title": "Candidates",
+            "type": "integer"
+          },
+          "covered": {
+            "minimum": 0.0,
+            "title": "Covered",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "candidates",
+          "covered"
+        ],
+        "title": "Coverage",
+        "type": "object"
+      },
+      "Genre": {
+        "maxLength": 80,
+        "type": "string"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
+      "Health": {
+        "properties": {
+          "catalogVersion": {
+            "const": "4849f5712a48734ce352e1b28ab6f4a62df57aecf6d15c8f641a6074dd4e7fdf",
+            "type": "string"
+          },
+          "method": {
+            "$ref": "#/components/schemas/MethodName"
+          },
+          "modelVersion": {
+            "$ref": "#/components/schemas/Sha256"
+          }
+        },
+        "required": [
+          "catalogVersion",
+          "method",
+          "modelVersion"
+        ],
+        "title": "Health",
+        "type": "object"
+      },
+      "MethodName": {
+        "enum": [
+          "tfidf",
+          "als",
+          "rrf",
+          "most_popular"
+        ],
+        "type": "string"
+      },
+      "RankRequest": {
+        "additionalProperties": false,
+        "properties": {
+          "candidateIds": {
+            "items": {
+              "$ref": "#/components/schemas/WorkId"
+            },
+            "maxItems": 10000,
+            "minItems": 1,
+            "title": "Candidateids",
+            "type": "array"
+          },
+          "catalogVersion": {
+            "const": "4849f5712a48734ce352e1b28ab6f4a62df57aecf6d15c8f641a6074dd4e7fdf",
+            "type": "string"
+          },
+          "favoriteIds": {
+            "items": {
+              "$ref": "#/components/schemas/WorkId"
+            },
+            "maxItems": 100,
+            "title": "Favoriteids",
+            "type": "array"
+          },
+          "genres": {
+            "items": {
+              "$ref": "#/components/schemas/Genre"
+            },
+            "maxItems": 64,
+            "title": "Genres",
+            "type": "array"
+          },
+          "limit": {
+            "maximum": 40.0,
+            "minimum": 1.0,
+            "title": "Limit",
+            "type": "integer"
+          },
+          "positiveRatingIds": {
+            "items": {
+              "$ref": "#/components/schemas/WorkId"
+            },
+            "maxItems": 10000,
+            "title": "Positiveratingids",
+            "type": "array"
+          }
+        },
+        "required": [
+          "catalogVersion",
+          "candidateIds",
+          "favoriteIds",
+          "positiveRatingIds",
+          "genres",
+          "limit"
+        ],
+        "title": "RankRequest",
+        "type": "object"
+      },
+      "RankResponse": {
+        "properties": {
+          "catalogVersion": {
+            "const": "4849f5712a48734ce352e1b28ab6f4a62df57aecf6d15c8f641a6074dd4e7fdf",
+            "type": "string"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/Coverage"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RankedWork"
+            },
+            "maxItems": 40,
+            "title": "Items",
+            "type": "array"
+          },
+          "method": {
+            "$ref": "#/components/schemas/MethodName"
+          },
+          "modelVersion": {
+            "$ref": "#/components/schemas/Sha256"
+          },
+          "status": {
+            "$ref": "#/components/schemas/RankStatus"
+          }
+        },
+        "required": [
+          "catalogVersion",
+          "method",
+          "modelVersion",
+          "status",
+          "coverage",
+          "items"
+        ],
+        "title": "RankResponse",
+        "type": "object"
+      },
+      "RankStatus": {
+        "enum": [
+          "ranked",
+          "no_signal",
+          "no_matches",
+          "unindexed_candidates"
+        ],
+        "type": "string"
+      },
+      "RankedWork": {
+        "properties": {
+          "id": {
+            "$ref": "#/components/schemas/WorkId"
+          },
+          "reasons": {
+            "items": {
+              "$ref": "#/components/schemas/Reason"
+            },
+            "minItems": 1,
+            "title": "Reasons",
+            "type": "array"
+          },
+          "score": {
+            "title": "Score",
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "score",
+          "reasons"
+        ],
+        "title": "RankedWork",
+        "type": "object"
+      },
+      "Reason": {
+        "enum": [
+          "genres",
+          "favorites",
+          "collaborative",
+          "popularity"
+        ],
+        "type": "string"
+      },
+      "Sha256": {
+        "pattern": "^[0-9a-f]{64}$",
+        "type": "string"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
+      },
+      "WorkId": {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+      }
+    },
+    "securitySchemes": {
+      "APIKeyHeader": {
+        "in": "header",
+        "name": "x-service-key",
+        "type": "apiKey"
+      }
+    }
+  },
+  "info": {
+    "title": "Fabula recommender",
+    "version": "4.0.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Health"
+      }
+    },
+    "/v1/rank": {
+      "post": {
+        "operationId": "rank",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RankRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RankResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Missing or invalid service key"
+          },
+          "409": {
+            "description": "The caller knows another catalog"
+          },
+          "413": {
+            "description": "The request is too long"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "security": [
+          {
+            "APIKeyHeader": []
+          }
+        ],
+        "summary": "Rank"
+      }
+    }
+  }
+}
