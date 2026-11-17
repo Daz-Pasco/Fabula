@@ -1,0 +1,367 @@
+:where(.reading, .reading *) {
+  transition-property: none;
+}
+
+.reading {
+  background: var(--paper);
+  color: var(--ink);
+  font-variant-numeric: oldstyle-nums;
+  text-rendering: auto;
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+.reading[data-font="serif"] {
+  font-family: Georgia, Cambria, "Times New Roman", serif;
+}
+
+:where(.reading) ::selection {
+  background: var(--ink-selection);
+}
+
+::highlight(passage) {
+  background: #facc15;
+  color: #171717;
+}
+
+:where(.reading) a {
+  color: var(--ink-link);
+}
+
+:where(.reading[data-source="catalog"]) :is(b, strong) {
+  font-weight: 400;
+  font-variant-caps: small-caps;
+}
+
+:where(.reading :is(i, em, cite, q, var, dfn)) :is(i, em) {
+  font-style: normal;
+}
+
+:where(.reading[data-source="catalog"]) q::before,
+:where(.reading[data-source="catalog"]) q::after {
+  content: "";
+}
+
+:where(.reading) abbr {
+  white-space: nowrap;
+}
+
+:where(.reading) [data-type~="se:era"] {
+  font-variant-caps: all-small-caps;
+}
+
+:where(.reading) [data-type~="noteref"] {
+  font-size: 0.75em;
+  font-style: normal;
+  line-height: 0;
+  vertical-align: super;
+}
+
+:where(.reading) p {
+  orphans: 2;
+  widows: 2;
+  text-indent: 1em;
+}
+
+:where(.reading :is(h1, h2, h3, h4, h5, h6, header, hgroup, hr)) + p,
+:where(.reading) p:where(:first-child, .continued),
+:where(.reading :is(hgroup, header, footer, figure, dd, td, th)) p,
+:where(.reading :is([data-type~="imprint"], [data-type~="colophon"])) p,
+:where(.reading [data-type~="dedication"]) p {
+  text-indent: 0;
+}
+
+:where(.reading :is([data-type~="imprint"], [data-type~="colophon"])) p {
+  margin-top: 1em;
+}
+
+:where(.reading) blockquote {
+  margin: 1em clamp(1em, 6cqw, 2.5em);
+}
+
+:where(.reading) hr {
+  width: 25%;
+  margin: 1.5em auto;
+  border-color: currentcolor;
+  opacity: 0.6;
+}
+
+:where(.reading) footer {
+  margin-top: 1em;
+  text-align: right;
+}
+
+:where(.reading) :is([data-type~="imprint"], [data-type~="colophon"]),
+:where(.reading) [data-type~="dedication"] {
+  text-align: center;
+}
+
+:where(.reading) :is(h1, h2, h3, h4, h5, h6, hgroup) {
+  margin: 2em 0;
+  break-inside: avoid;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-wrap: balance;
+  hyphens: none;
+}
+
+:where(.reading) :is(h1, h2) {
+  font-size: 1.4em;
+}
+
+:where(.reading) h3 {
+  font-size: 1.2em;
+}
+
+:where(.reading hgroup) > * {
+  margin: 0;
+}
+
+:where(.reading hgroup) > p {
+  margin-top: 0.4em;
+  font-weight: 400;
+}
+
+:where(.reading) header {
+  break-inside: avoid;
+  text-align: center;
+}
+
+:where(.reading) :is(h1, h2, h3, h4, h5, h6, hgroup, header, dt)::after {
+  content: "";
+  display: block;
+  height: 5em;
+  margin-bottom: -5em;
+}
+
+:where(.reading) :is(h1, h2, h3, h4, h5, h6):focus-visible {
+  outline: none;
+  text-decoration: underline 0.12em;
+  text-underline-offset: 0.2em;
+}
+
+:where(.reading p) > span:where(:has(+ br), br + span) {
+  display: block;
+  padding-left: calc((var(--verse-step, 0) + 1) * 1em);
+  text-indent: -1em;
+}
+
+:where(.reading p > span) + br {
+  display: none;
+}
+
+:where(.reading p:has(> span + br)) + p:where(:has(> span + br)),
+:where(.reading [data-type~="z3998:song"] p) + p {
+  margin-top: 1em;
+}
+
+.reading .i1 {
+  --verse-step: 1;
+}
+
+.reading .i2 {
+  --verse-step: 2;
+}
+
+.reading .i3 {
+  --verse-step: 3;
+}
+
+.reading .i4 {
+  --verse-step: 4;
+}
+
+.reading .i5 {
+  --verse-step: 5;
+}
+
+.reading .i6 {
+  --verse-step: 6;
+}
+
+.reading .i7 {
+  --verse-step: 7;
+}
+
+.reading .i8 {
+  --verse-step: 8;
+}
+
+.reading :is(.i9, .i10, .i11, .i12, .i13, .i14, .i15) {
+  --verse-step: 9;
+}
+
+:where(.reading) :is(ul, ol) {
+  margin: 1em 0;
+  padding-left: 1.75em;
+}
+
+:where(.reading) ul {
+  list-style: disc;
+}
+
+:where(.reading) ol {
+  list-style: decimal;
+}
+
+:where(.reading nav) :is(ul, ol) {
+  margin: 0;
+  list-style: none;
+}
+
+:where(.reading :is([data-type~="endnotes"], [data-type~="footnotes"]) > ol)
+  > li {
+  margin: 1em 0;
+}
+
+:where(.reading) dt {
+  margin-top: 1em;
+  break-inside: avoid;
+}
+
+:where(.reading) dd {
+  margin-left: 1.75em;
+}
+
+:where(.reading) figure {
+  margin: 1.5em 0;
+  break-inside: avoid;
+}
+
+:where(.reading) figcaption {
+  margin-top: 0.75em;
+  font-size: 0.9em;
+  text-align: center;
+}
+
+:where(.reading) img {
+  --tallest: 70cqh;
+
+  max-height: var(--tallest);
+  margin-inline: auto;
+  object-fit: contain;
+  break-inside: avoid;
+}
+
+:where(.reading :is(p, li, dt, dd, td)) img {
+  display: inline;
+  width: auto;
+  height: 1.2em;
+  vertical-align: middle;
+}
+
+:where(.reading figure) img {
+  display: block;
+  width: min(var(--width) * 1px, var(--tallest) * var(--width) / var(--height));
+  height: auto;
+}
+
+:where(.reading :is(h1, h2, h3, h4, h5, h6, hgroup, header) + figure) img {
+  --tallest: 45cqh;
+}
+
+:where(.reading) [data-type~="z3998:publisher-logo"] {
+  max-width: 14rem;
+}
+
+:where([data-palette="dark"] .reading)
+  [data-type~="se:image.color-depth.black-on-transparent"] {
+  filter: invert(1);
+}
+
+:where(.reading [data-type~="titlepage"]) :is(h1, p) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+:where(.reading) table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  max-height: calc(100cqh - 3rem - 2 * var(--page-inset, 1.5rem));
+  margin: 1.5em auto;
+  overflow: auto;
+  break-inside: avoid;
+}
+
+:where(.reading) :is(td, th) {
+  padding: 0.25em 0.5em;
+  text-align: left;
+  vertical-align: top;
+}
+
+:where(.reading) th {
+  font-weight: 600;
+}
+
+:where(.reading) [data-type~="z3998:stage-direction"] {
+  font-style: italic;
+}
+
+:where(.reading) [data-type~="z3998:stage-direction"]::before {
+  content: "(";
+}
+
+:where(.reading) [data-type~="z3998:stage-direction"]::after {
+  content: ")";
+}
+
+:where(.reading) table:where(:has([data-type~="z3998:persona"])) {
+  width: auto;
+  max-height: none;
+  overflow: visible;
+  break-inside: auto;
+}
+
+:where(.reading table:has([data-type~="z3998:persona"])) tbody {
+  display: block;
+}
+
+:where(.reading table:has([data-type~="z3998:persona"])) tr {
+  display: grid;
+  grid-template-columns: minmax(5em, 20%) minmax(0, 1fr);
+  column-gap: 1em;
+  padding: 0.35em 0;
+}
+
+:where(.reading table:has([data-type~="z3998:persona"])) td {
+  display: block;
+  padding: 0;
+}
+
+:where(.reading table:has([data-type~="z3998:persona"]) tr) > td:only-child {
+  grid-column: 1 / -1;
+}
+
+:where(.reading) td[data-type~="z3998:persona"] {
+  font-variant-caps: all-small-caps;
+  text-align: right;
+  hyphens: none;
+}
+
+:where(.reading) .together {
+  break-inside: avoid;
+}
+
+@container (max-width: 30rem) {
+  :where(.reading table:has([data-type~="z3998:persona"])) tr {
+    display: block;
+    padding: 0.6em 0;
+  }
+
+  :where(.reading) td[data-type~="z3998:persona"] {
+    text-align: left;
+    break-inside: avoid;
+  }
+
+  :where(.reading) td[data-type~="z3998:persona"]::after {
+    content: "";
+    display: block;
+    height: 5em;
+    margin-bottom: -5em;
+  }
+}
