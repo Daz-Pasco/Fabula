@@ -1,0 +1,50 @@
+[data-palette="light"] {
+  --paper: #ffffff;
+  --ink: #171717;
+  --ink-link: #1d4ed8;
+  --ink-selection: #dbeafe;
+}
+
+[data-palette="sepia"] {
+  --paper: #f6eedb;
+  --ink: #33291e;
+  --ink-link: #7c2d12;
+  --ink-selection: #fde68a;
+}
+
+[data-palette="dark"] {
+  --paper: #151618;
+  --ink: #e6e4e0;
+  --ink-link: #93c5fd;
+  --ink-selection: #1e3a8a;
+}
+
+[data-palette] {
+  --background: var(--paper);
+  --foreground: var(--ink);
+}
+
+[data-palette="dark"] {
+  --card: #1d1e21;
+  --popover: #1d1e21;
+  --control: #1d1e21;
+}
+
+[data-palette="sepia"] {
+  --card: #fbf6e9;
+  --popover: #fbf6e9;
+  --control: #fbf6e9;
+  --secondary: #ebe0c6;
+  --muted: #ebe0c6;
+  --muted-foreground: #6b5b45;
+  --primary: #7c2d12;
+  --primary-hover: #65230d;
+  --accent: #e8d5ad;
+  --accent-foreground: #6a2710;
+  --border: #e0d3b5;
+  --input: #d6c7a4;
+  --outline-border: #d6c7a4;
+  --checkbox-border: #94805f;
+  --ring: #9a4a26;
+  --link: #7c2d12;
+}
