@@ -1,0 +1,121 @@
+{
+  "als_validation": [
+    {
+      "beta": 1,
+      "factors": 32,
+      "macro_ndcg10": 0.09691911687149828,
+      "regularization": 0.1,
+      "users": 232
+    },
+    {
+      "beta": 1,
+      "factors": 32,
+      "macro_ndcg10": 0.09786226549842833,
+      "regularization": 0.01,
+      "users": 232
+    },
+    {
+      "beta": 10,
+      "factors": 32,
+      "macro_ndcg10": 0.0909209299584617,
+      "regularization": 0.1,
+      "users": 232
+    },
+    {
+      "beta": 10,
+      "factors": 32,
+      "macro_ndcg10": 0.09105275611711985,
+      "regularization": 0.01,
+      "users": 232
+    },
+    {
+      "beta": 40,
+      "factors": 32,
+      "macro_ndcg10": 0.08290608216293718,
+      "regularization": 0.1,
+      "users": 232
+    },
+    {
+      "beta": 40,
+      "factors": 32,
+      "macro_ndcg10": 0.081752236581501,
+      "regularization": 0.01,
+      "users": 232
+    },
+    {
+      "beta": 1,
+      "factors": 64,
+      "macro_ndcg10": 0.07592828601054018,
+      "regularization": 0.1,
+      "users": 232
+    },
+    {
+      "beta": 1,
+      "factors": 64,
+      "macro_ndcg10": 0.07616590892599076,
+      "regularization": 0.01,
+      "users": 232
+    },
+    {
+      "beta": 10,
+      "factors": 64,
+      "macro_ndcg10": 0.08721110167706106,
+      "regularization": 0.1,
+      "users": 232
+    },
+    {
+      "beta": 10,
+      "factors": 64,
+      "macro_ndcg10": 0.08421015419359232,
+      "regularization": 0.01,
+      "users": 232
+    },
+    {
+      "beta": 40,
+      "factors": 64,
+      "macro_ndcg10": 0.0769412559010559,
+      "regularization": 0.1,
+      "users": 232
+    },
+    {
+      "beta": 40,
+      "factors": 64,
+      "macro_ndcg10": 0.0759058098516269,
+      "regularization": 0.01,
+      "users": 232
+    }
+  ],
+  "rrf_validation": [
+    {
+      "macro_ndcg10": 0.09786226549842833,
+      "users": 232,
+      "weight": 0
+    },
+    {
+      "macro_ndcg10": 0.11246026262324421,
+      "users": 232,
+      "weight": 0.25
+    },
+    {
+      "macro_ndcg10": 0.10951470087128962,
+      "users": 232,
+      "weight": 0.5
+    },
+    {
+      "macro_ndcg10": 0.08902965634970908,
+      "users": 232,
+      "weight": 0.75
+    },
+    {
+      "macro_ndcg10": 0.06813305152197113,
+      "users": 232,
+      "weight": 1
+    }
+  ],
+  "selected": {
+    "beta": 1,
+    "factors": 32,
+    "regularization": 0.01,
+    "weight": 0.25
+  }
+}
