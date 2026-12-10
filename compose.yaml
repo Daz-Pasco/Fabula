@@ -1,0 +1,202 @@
+name: fabula-local
+
+x-service: &service
+  init: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [internal]
+
+x-tools: &tools
+  <<: *service
+  build:
+    context: .
+    target: tools
+
+x-database: &database
+  DATABASE_URL: postgresql://fabula:${POSTGRES_PASSWORD:?}@db:5432/fabula
+
+x-catalog: &catalog
+  type: bind
+  source: ${FABULA_CATALOG_DIR:?}
+  target: /catalog
+  read_only: true
+  bind:
+    create_host_path: false
+
+services:
+  db:
+    <<: *service
+    image: postgres:18.7-trixie
+    user: postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    configs:
+      - source: database-role
+        target: /docker-entrypoint-initdb.d/role.sh
+    volumes:
+      - postgres:/var/lib/postgresql
+    healthcheck:
+      test: pg_isready --quiet --host 127.0.0.1 --username fabula --dbname fabula
+      interval: 10s
+      start_period: 1m
+      start_interval: 1s
+
+  setup:
+    <<: *tools
+    environment: *database
+    command:
+      - sh
+      - -ec
+      - |
+        mkdir -p "$$FABULA_READER_ROOT/originals"
+        (cd packages/db && node_modules/.bin/drizzle-kit migrate)
+        cd apps/reader-worker && node --import tsx src/initialize.ts
+    volumes:
+      - reader:/reader
+    depends_on:
+      db:
+        condition: service_healthy
+
+  catalog:
+    <<: *tools
+    profiles: [catalog]
+    working_dir: /app/tools/catalog-import
+    environment: *database
+    command:
+      - sh
+      - -ec
+      - |
+        node --import tsx src/import-catalog.ts
+        node --import tsx src/prepare-covers.ts
+        node --import tsx src/prepare-texts.ts
+    volumes:
+      - *catalog
+      - reader:/reader
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  catalog-download:
+    <<: *tools
+    profiles: [catalog]
+    working_dir: /app/tools/catalog-import
+    environment: *database
+    command: ["node", "--import", "tsx", "src/import-catalog.ts"]
+    networks: [internal, default]
+    volumes:
+      - <<: *catalog
+        read_only: false
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+  rank:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/recommender/Dockerfile
+    restart: unless-stopped
+    environment:
+      RECOMMENDER_METHOD: tfidf
+      RECOMMENDER_SECRET: ${RECOMMENDER_SECRET:?}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      start_period: 1m
+      start_interval: 2s
+
+  speech:
+    <<: *service
+    build:
+      context: .
+      dockerfile: services/speech/Dockerfile
+    networks: [speech]
+    restart: unless-stopped
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    pids_limit: 128
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 30s
+      start_period: 1m
+      start_interval: 2s
+
+  web:
+    <<: *service
+    build:
+      context: .
+      target: web
+    restart: unless-stopped
+    environment:
+      <<: *database
+      BETTER_AUTH_URL: http://localhost:${FABULA_PORT:-3000}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      RECOMMENDER_URL: http://rank:8000
+      FABULA_SPEECH_URL: http://speech:8000
+      RECOMMENDER_SECRET: ${RECOMMENDER_SECRET:?}
+      FABULA_CHAT_OPENAI_API_KEY: ${FABULA_CHAT_OPENAI_API_KEY:-}
+    networks: [internal, default, speech]
+    ports:
+      - 127.0.0.1:${FABULA_PORT:-3000}:3000
+    volumes:
+      - *catalog
+      - reader:/reader:ro
+      - type: volume
+        source: reader
+        target: /reader/originals
+        volume:
+          subpath: originals
+          nocopy: true
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/login').then(({ ok }) => process.exit(ok ? 0 : 1), () => process.exit(1))"]
+      interval: 30s
+      start_period: 1m
+      start_interval: 2s
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+      rank:
+        condition: service_started
+      speech:
+        condition: service_started
+
+  worker:
+    <<: *service
+    build:
+      context: .
+      target: worker
+    restart: unless-stopped
+    environment: *database
+    volumes:
+      - reader:/reader
+    mem_limit: 2g
+    memswap_limit: 2g
+    cpus: 2
+    pids_limit: 256
+    stop_grace_period: 20s
+    depends_on:
+      setup:
+        condition: service_completed_successfully
+
+networks:
+  speech:
+    internal: true
+  internal:
+    internal: true
+
+volumes:
+  postgres:
+  reader:
+
+configs:
+  database-role:
+    content: |
+      psql --username postgres --set ON_ERROR_STOP=1 --set password="$$POSTGRES_PASSWORD" <<'SQL'
+      create role fabula login password :'password';
+      create database fabula owner fabula;
+      alter role postgres password null;
+      SQL
