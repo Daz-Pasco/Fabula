@@ -1,0 +1,24 @@
+{
+  "name": "@fabula/catalog-import",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fabula/contracts": "workspace:*",
+    "@fabula/db": "workspace:*",
+    "@fabula/env": "workspace:*",
+    "@fabula/epub": "workspace:*",
+    "@fabula/prepare": "workspace:*",
+    "drizzle-orm": "catalog:",
+    "sharp": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:"
+  }
+}

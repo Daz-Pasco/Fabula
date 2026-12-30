@@ -1,0 +1,17 @@
+node_modules
+*.tsbuildinfo
+
+**/.env
+**/.env.*
+
+.idea
+.DS_Store
+*.log
+
+.turbo
+.output
+
+/.local/
+.venv
+__pycache__
+*.joblib

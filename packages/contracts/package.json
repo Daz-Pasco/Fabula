@@ -1,0 +1,37 @@
+{
+  "name": "@fabula/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./assistant": "./src/assistant/contract.ts",
+    "./assistant/settings": "./src/assistant/settings.ts",
+    "./catalog": "./src/catalog/contract.ts",
+    "./community": "./src/community/contract.ts",
+    "./identity": "./src/identity/contract.ts",
+    "./identity/session-check": "./src/identity/session-check.ts",
+    "./identity/sign-in-errors": "./src/identity/sign-in-errors.ts",
+    "./library": "./src/library/contract.ts",
+    "./preferences": "./src/preferences/contract.ts",
+    "./reader": "./src/reader/contract.ts",
+    "./reader/companion": "./src/reader/companion.ts",
+    "./reader/documents": "./src/reader/documents.ts",
+    "./reader/limits": "./src/reader/limits.ts",
+    "./reader/outline": "./src/reader/outline.ts",
+    "./reader/reading": "./src/reader/reading.ts",
+    "./reader/settings": "./src/reader/settings.ts",
+    "./reader/text": "./src/reader/text.ts",
+    "./recommendations": "./src/recommendations/contract.ts"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@orpc/contract": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "typescript": "catalog:"
+  }
+}
