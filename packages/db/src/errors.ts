@@ -60,5 +60,7 @@ export function describeFailure(error: unknown) {
     .split("\n")
     .filter((line) => line.startsWith("    at "));
 
-  return [error.name, ...frames].join("\n");
+  const code = "code" in error ? ` ${String(error.code)}` : "";
+
+  return [error.name + code, ...frames].join("\n");
 }
