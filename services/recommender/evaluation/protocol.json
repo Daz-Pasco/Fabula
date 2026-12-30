@@ -1,0 +1,22 @@
+{
+  "population_size": 876145,
+  "sample_users": 384,
+  "split_seed": 42,
+  "als_seeds": [42, 43, 44],
+  "factors": [32, 64],
+  "regularization": [0.01, 0.1],
+  "beta": [1, 10, 40],
+  "iterations": 20,
+  "num_threads": 1,
+  "weights": [0, 0.25, 0.5, 0.75, 1],
+  "max_features": 50000,
+  "cutoffs": [10, 20],
+  "bootstrap_resamples": 1000,
+  "cold_support": [0, 1, 3, 5, 10],
+  "minimum_warm_positives": 10,
+  "estimator": "All model comparisons use the same users and complete candidates. Main seed contrasts average the three fits per user before resampling users. Main model selection uses validation NDCG@10, seed 42. Prefer fewer factors then smaller beta then larger regularization for exact ALS ties; for RRF prefer weight nearest 0.5 then smaller weight. Refit on train+validation.",
+  "sampling": "Simple random sample of distinct dense CSV user IDs with random.Random(42).sample(range(876145), 384), checked against the full file. No genre, activity or language filters. Every interaction from the sampled users is retained, subject to reliable work identity and a usable title.",
+  "cold": "Reserve floor(N/5) warm users, first floor(reserved/2) for validation, rest for final. Cold target ceil(positives/5); supports are nested prefixes. Hide all other feedback. Report users with available support >=10 separately; shorter histories grouped by available support and capped, with one-positive users only at zero. No independent onboarding genres in source. New works: floor(catalog/10) independent uniform draw, never observed by CF. Resplit is unnecessary: for warm users collect ALL held-work positive feedback as target, remove all held-work feedback from refit and support. Rank against all eligible works, old and new; old test outcomes are not targets in this scenario.",
+  "metadata": "One work per verified UCSD work_id. Use original and sampled-edition titles, author names and descriptions across valid sampled editions, sorted and deduplicated within each bibliographic field. No shelves or feedback-derived features. Missing fields stay absent. Full-catalog transductive TF-IDF except new works. Common diversity space always with descriptions. No fallback.",
+  "budget": "384 uniformly sampled users and 50000 retained terms. Windows host with 32 GiB physical memory and ~3.4 GiB available at design time. Keep all interactions per user and all eligible works for every ranking. Sparse TF-IDF matrices, single-thread fits and one process per experimental stage. Restrict size before tuning to allow complete grid, repeated seeds and independently repeated fits and scoring."
+}
