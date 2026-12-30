@@ -217,11 +217,11 @@ export function ReaderPage({
               isBookmarking={bookmarking.isPending}
               onExplain={() => {
                 setAsked(passage);
-                card.current?.explain();
+                card.current?.explain(passage);
               }}
               onAsk={() => {
                 setAsked(passage);
-                card.current?.writeAbout();
+                card.current?.writeAbout(passage);
               }}
               onBookmark={() => bookmarking.add(passage.range, letGo)}
               onListen={() => {
@@ -261,7 +261,6 @@ export function ReaderPage({
         ref={card}
         text={text}
         companion={companion}
-        passage={passage}
         readTo={reading.readTo}
         onOpen={openPassage}
       />

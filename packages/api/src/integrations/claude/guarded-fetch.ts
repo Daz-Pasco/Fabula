@@ -10,28 +10,23 @@ export interface RequestGuard {
 }
 
 const refusalSchema = z.object({
-  error: z.object({
-    code: z.enum([
-      "context_length_exceeded",
-      "insufficient_quota",
-      "invalid_api_key",
-      "model_not_found",
-      "rate_limit_exceeded",
-    ]),
-  }),
+  error: z.object({ type: z.string(), message: z.string() }),
 });
+
+const spent = /credit balance|usage limits/i;
 
 async function readRefusal(response: Response): Promise<ModelFailure> {
   const refusal = refusalSchema.safeParse(
     await response.json().catch(() => null),
   );
-  const code = refusal.data?.error.code;
+  const { type = "unknown type", message = "" } = refusal.data?.error ?? {};
+  const isSpent = spent.test(message);
 
-  console.error("openai", response.status, code ?? "unknown code");
+  console.error("claude", response.status, isSpent ? "spent" : type);
 
-  if (code === "context_length_exceeded") return "context_limit";
+  if (response.status === 413) return "context_limit";
 
-  return response.status === 429 ? "quota" : "unavailable";
+  return isSpent || response.status === 429 ? "quota" : "unavailable";
 }
 
 export function guardedFetch({

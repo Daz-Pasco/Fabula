@@ -1,9 +1,9 @@
 import { getAssistantEnvironment } from "@fabula/env/assistant";
 import { guardedFetch, type RequestGuard } from "./guarded-fetch";
 
-export const model = "gpt-6-luna";
+export const model = "claude-haiku-5-5";
 
-const readKey = () => getAssistantEnvironment().FABULA_CHAT_OPENAI_API_KEY;
+const readKey = () => getAssistantEnvironment().FABULA_CHAT_ANTHROPIC_API_KEY;
 
 export function isModelAvailable() {
   return Boolean(readKey());

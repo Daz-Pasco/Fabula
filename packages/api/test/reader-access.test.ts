@@ -223,16 +223,14 @@ describe.skipIf(!testDatabase)("the reader over PostgreSQL", () => {
           },
         })
         .where(eq(readerText.id, textId));
-      for (const mode of ["spoiler-free", "passage"] as const) {
+      const selection = { section: 0, start: 0, end: story.length };
+      for (const selected of [{}, { selection }]) {
         const answer = await reader.ask({
           textId,
           digest: "v1",
           question,
           readTo,
-          mode,
-          action: "find",
-          protect: mode === "passage",
-          selection: { section: 0, start: 0, end: story.length },
+          ...selected,
         });
         expect(answer).toMatchObject({
           status: "passages",
@@ -268,11 +266,8 @@ describe.skipIf(!testDatabase)("the reader over PostgreSQL", () => {
       client.ask({
         textId,
         digest: "v1",
-        mode: "study",
-        action: "find",
         question: quote,
         readTo: { section: 0, offset: words.length },
-        protect: true,
       }),
     speak: (client, textId) =>
       client.speak({

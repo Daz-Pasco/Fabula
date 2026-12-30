@@ -1,6 +1,4 @@
 import { unseen } from "../match-words";
-import { cutsSentence } from "../sentences";
-import { cutsDialogue } from "./attribution";
 
 export const edges =
   /^(?:(?![-‐‑‒–—―]?(?:[.,]?\p{N}|\p{Sc}))[^\p{L}\p{N}\p{Sc}\p{Sm}%°])+|[^\p{L}\p{N}\p{Sc}\p{Sm}%°]+$/gu;
@@ -49,14 +47,8 @@ export function quoteLimits(
     noteStarts,
   );
 
-  const end = start + text.length;
-
   return {
     from: isWhole(before, words, "") ? 0 : first + 1,
     to: isWhole("", words, after) ? text.length : last - 1,
-    cutBefore: cutsSentence(section, start),
-    cutAfter:
-      cutsSentence(section, end) ||
-      cutsDialogue(section, end, (at) => noteStarts?.has(at) ?? false),
   };
 }

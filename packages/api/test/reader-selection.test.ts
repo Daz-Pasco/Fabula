@@ -1,6 +1,10 @@
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import {
+  type AssistantSettings,
+  defaultAssistantSettings,
+} from "@fabula/contracts/assistant/settings";
 import type { ReadableText } from "@fabula/contracts/reader";
 import type { Question } from "@fabula/contracts/reader/companion";
 import { textFiles, textFolder } from "@fabula/env/reader";
@@ -8,18 +12,12 @@ import { afterAll, beforeAll, beforeEach, expect, test, vi } from "vitest";
 import { askModel } from "../src/modules/reader/companion/ask-model";
 import { askReader } from "../src/modules/reader/companion/ask-reader";
 import { searchText } from "../src/modules/reader/search-text";
+import { UnavailableError } from "../src/platform/failures";
 
 vi.mock("../src/modules/reader/companion/ask-model", async (original) => ({
   ...(await original<object>()),
   askModel: vi.fn(),
 }));
-
-const decisions = vi.fn<typeof fetch>();
-const probability = (value: number) =>
-  Response.json({
-    answers: [{ name: "supported", type: "predicate", probability: value }],
-    usage: { input_tokens: 40, output_tokens: 0, total_tokens: 40 },
-  });
 
 const sections = [
   "The preface tells how the captain dies in the end.",
@@ -49,17 +47,14 @@ const wholeSection = (section: number) => ({
   end: sections[section]?.length ?? 0,
 });
 
-const ask = (question: Partial<Question>) =>
+const ask = (
+  question: Partial<Question>,
+  settings: Partial<AssistantSettings> = {},
+) =>
   askReader(
     text,
-    {
-      mode: "passage",
-      action: "ask",
-      question: "What does it mean?",
-      readTo: limit,
-      protect: true,
-      ...question,
-    },
+    { question: "What does it mean?", readTo: limit, ...question },
+    { ...defaultAssistantSettings, ...settings },
     new AbortController().signal,
   );
 
@@ -69,8 +64,7 @@ const passagesSent = () => JSON.stringify(dataSent());
 let root: string;
 
 beforeAll(async () => {
-  vi.stubEnv("FABULA_CHAT_OPENAI_API_KEY", "synthetic");
-  vi.stubGlobal("fetch", decisions);
+  vi.stubEnv("FABULA_CHAT_ANTHROPIC_API_KEY", "synthetic");
   root = await mkdtemp(join(tmpdir(), "fabula-selection-"));
   vi.stubEnv("FABULA_READER_ROOT", root);
 
@@ -85,12 +79,10 @@ beforeAll(async () => {
 });
 
 beforeEach(() => {
-  decisions.mockReset().mockImplementation(async () => probability(0));
   vi.mocked(askModel).mockReset().mockResolvedValue({ claims: [] });
 });
 
 afterAll(async () => {
-  vi.unstubAllGlobals();
   vi.unstubAllEnvs();
   await rm(root, { recursive: true });
 });
@@ -123,118 +115,129 @@ test("a protected selection is cut where the reader is", async () => {
   expect(askModel).toHaveBeenCalledOnce();
   expect(passagesSent()).toContain("the crew followed him out.");
   expect(passagesSent()).not.toContain("cook");
-
-  expect(
-    await ask({ action: "find", selection: wholeSection(1) }),
-  ).toMatchObject({
-    passages: [
-      {
-        range: { section: 1, start: 0, end: limit.offset },
-        quote: sections[1]?.slice(0, limit.offset),
-      },
-    ],
-  });
 });
 
 test.each([
   ["further on in the section", { ...wholeSection(1), start: limit.offset }],
   ["in a note after the page", wholeSection(2)],
 ])("a protected selection %s asks the model nothing", async (_, selection) => {
-  for (const action of ["ask", "find"] as const) {
-    expect(await ask({ action, selection })).toEqual({
-      status: "insufficient",
-    });
-  }
-
+  expect(await ask({ selection })).toEqual({ status: "insufficient" });
   expect(askModel).not.toHaveBeenCalled();
 });
 
-test.each(["study", "passage", "custom", "spoiler-free"] as const)(
-  "a real quote alone cannot prove a generated statement in %s",
+test("a few selected words are explained with the page around them", async () => {
+  const selection = { section: 1, start: 21, end: 28 };
+  const quote = "The captain left the harbour at dawn";
+  const claim = { passage: 1, quote, text: "The harbour is the port." };
+  vi.mocked(askModel)
+    .mockResolvedValueOnce({ claims: [claim] })
+    .mockResolvedValueOnce({ verdicts: [{ claim: 1, supported: true }] });
+
+  expect(await ask({ selection })).toEqual({
+    status: "answered",
+    claims: [
+      {
+        range: { section: 1, start: 0, end: quote.length },
+        quote,
+        text: claim.text,
+      },
+    ],
+  });
+  expect(dataSent()).toMatchObject([
+    {
+      selection: "harbour",
+      passages: [{ number: 1, text: sections[1]?.slice(0, limit.offset) }],
+    },
+    {
+      passages: [sections[1]?.slice(0, limit.offset)],
+      claims: [{ number: 1, quote, text: claim.text }],
+    },
+  ]);
+});
+
+test.each(["study", "spoiler-free"] as const)(
+  "a %s answer keeps what the passages support and stops where the reader is",
   async (mode) => {
     const quote = "The captain left the harbour at dawn";
-    const invented = "The captain had stolen the map.";
-    function propose(passage: number) {
-      if (mode !== "passage") {
-        vi.mocked(askModel).mockResolvedValueOnce({
-          terms: ["captain", "harbour"],
+    const kept = "The captain departed at dawn.";
+    const propose = (passage: number) =>
+      vi
+        .mocked(askModel)
+        .mockResolvedValueOnce({ mode, terms: ["captain", "harbour"] })
+        .mockResolvedValueOnce({
+          claims: [
+            { passage, quote, text: kept },
+            { passage, quote, text: "The captain had stolen the map." },
+            { passage, quote, text: "The captain left alone." },
+            { passage, quote: "Nothing was ever stolen.", text: "No quote" },
+          ],
+        })
+        .mockResolvedValueOnce({
+          verdicts: [
+            { claim: 1, supported: true },
+            { claim: 2, supported: false },
+          ],
         });
-      }
-      vi.mocked(askModel).mockResolvedValueOnce({
-        claims: [
-          { passage, quote, text: invented },
-          { passage, quote: "Nothing was ever stolen.", text: "Wrong quote" },
-        ],
-      });
-    }
-    const question = {
-      mode,
-      selection: wholeSection(1),
-      question: "When did the captain leave?",
-    };
+
     propose(1);
-    const answer = await ask({ ...question, protect: true });
-    expect(dataSent().at(-1)).toMatchObject({
-      passages: [{ number: 1, text: expect.stringContaining(quote) }],
-    });
-    expect(answer).toMatchObject({
+    expect(await ask({ question: "When did he leave?" })).toMatchObject({
       status: "answered",
-      claims: [
-        {
-          quote: sections[1]?.slice(0, limit.offset),
-          text: null,
-          support: "unproven",
-        },
-      ],
+      claims: [{ quote, text: kept }],
     });
+    expect(askModel).toHaveBeenCalledTimes(3);
     expect(passagesSent()).not.toContain("traitor");
 
-    if (mode !== "spoiler-free") {
-      const passage = mode === "passage" ? 1 : 2;
-      propose(passage);
-      expect(await ask({ ...question, protect: false })).toMatchObject({
-        status: "answered",
-        claims: [{ quote, text: invented, support: "unchecked" }],
-      });
-      expect(dataSent().at(-1)).toMatchObject({
-        passages: expect.arrayContaining([
-          { number: passage, text: expect.stringContaining(quote) },
-        ]),
-      });
-    }
+    propose(2);
+    expect(
+      await ask({ question: "When did he leave?" }, { avoidSpoilers: false }),
+    ).toMatchObject({ status: "answered", claims: [{ quote, text: kept }] });
+    expect(passagesSent()).toContain("traitor");
   },
 );
 
-test("a recap shows only verified sentences, even if protection is unchecked in the request", async () => {
-  const quote =
-    "The captain left the harbour at dawn and the crew followed him out.";
-  const sentence = "The captain departed at dawn.";
-  vi.mocked(askModel)
-    .mockResolvedValueOnce({ terms: ["captain"] })
-    .mockResolvedValueOnce({
-      claims: [`${sentence} The captain left to escape.`, "He returned."].map(
-        (text) => ({ passage: 1, quote, text }),
-      ),
-    });
-  decisions
-    .mockResolvedValueOnce(probability(0.95))
-    .mockResolvedValueOnce(probability(0.94))
-    .mockResolvedValueOnce(new Response(null, { status: 403 }));
+test("the end is kept back only while there is story left to read", async () => {
+  const askWith = (sections: { length: number }[]) =>
+    askReader(
+      { ...text, outline: { ...text.outline, sections } },
+      { question: "Explain this.", readTo: limit, selection: wholeSection(1) },
+      defaultAssistantSettings,
+      new AbortController().signal,
+    );
+
+  await askWith(text.outline.sections);
+  await askWith([...text.outline.sections, { length: 10_000 }]);
+
+  const [finished, unfinished] = vi
+    .mocked(askModel)
+    .mock.calls.map(([{ instructions }]) => instructions.join("\n"));
+
+  expect(finished).not.toContain("has not finished");
+  expect(unfinished).toContain("has not finished");
+});
+
+test("an answer that loses every claim is written once more, without stray marks", async () => {
+  const selection = wholeSection(1);
+  const quote = "The captain left the harbour at dawn";
+  const attempt = (text: string, supported: boolean) =>
+    vi
+      .mocked(askModel)
+      .mockResolvedValueOnce({ claims: [{ passage: 1, quote, text }] })
+      .mockResolvedValueOnce({ verdicts: [{ claim: 1, supported }] });
+
+  attempt("The captain left alone.", false);
+  attempt("The captain left at dawn.](placeholder)", true);
+
+  expect(await ask({ selection })).toMatchObject({
+    status: "answered",
+    claims: [{ text: "The captain left at dawn." }],
+  });
+});
+
+test("a model that fails is not taken for a book without an answer", async () => {
   const log = vi.spyOn(console, "error").mockImplementation(() => {});
   try {
-    expect(await ask({ mode: "spoiler-free", protect: false })).toMatchObject({
-      status: "answered",
-      claims: [
-        { quote, text: sentence, support: "verified" },
-        { quote, text: null, support: "unproven" },
-        { quote, text: null, support: "unchecked" },
-      ],
-    });
-    expect(decisions).toHaveBeenCalledTimes(3);
-    expect(decisions.mock.calls[0]?.[1]?.body).not.toContain("escape");
-    expect(
-      JSON.stringify([...dataSent(), ...decisions.mock.calls]),
-    ).not.toContain("traitor");
+    vi.mocked(askModel).mockRejectedValue(new Error("quota"));
+    await expect(ask({})).rejects.toThrow(UnavailableError);
   } finally {
     log.mockRestore();
   }

@@ -1,5 +1,4 @@
 import type { ReadableText } from "@fabula/contracts/reader";
-import type { Question } from "@fabula/contracts/reader/companion";
 import type { TextPoint, TextRange } from "@fabula/contracts/reader/text";
 import { DotCard } from "@fabula/ui/components/dot-card";
 import { type Ref, useImperativeHandle, useState } from "react";
@@ -8,68 +7,52 @@ import { useIsDesktop } from "../../../shared/use-is-desktop";
 import type { Passage } from "../page/use-text-selection";
 import { CompanionComposer } from "./companion-composer";
 import { CompanionTranscript } from "./companion-transcript";
-import { emptyDraft, type QuestionDraft, toQuestion } from "./question-draft";
 import type { useCompanion } from "./use-companion";
 
 export interface CompanionHandle {
-  explain: () => void;
-  writeAbout: () => void;
+  explain: (passage: Passage) => void;
+  writeAbout: (passage: Passage) => void;
 }
 
 export function ReadingCompanion({
   ref,
   text,
   companion,
-  passage,
   readTo,
   onOpen,
 }: {
   ref: Ref<CompanionHandle>;
   text: ReadableText;
   companion: ReturnType<typeof useCompanion>;
-  passage: Passage | null;
   readTo: () => TextPoint;
   onOpen: (passage: TextRange) => void;
 }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [written, setWritten] = useState(emptyDraft);
-  const [isNoteDue, setIsNoteDue] = useState(false);
+  const [question, setQuestion] = useState("");
+  const [passage, setPassage] = useState<Passage | null>(null);
   const isDesktop = useIsDesktop();
-  const { color, face, name, avoidSpoilers } = useAssistantSettings();
-  const draft = { ...written, protect: written.protect ?? avoidSpoilers };
+  const { color, face, name } = useAssistantSettings();
 
-  function ask(action: Question["action"], asked: QuestionDraft) {
+  function ask(asked: string, about: Passage | null, onFailed?: () => void) {
     companion.ask(
       {
-        ...toQuestion(asked, passage?.range ?? null),
-        action,
+        question: asked,
         readTo: readTo(),
+        ...(about && { selection: about.range }),
       },
-      (asked.mode === "passage" && passage?.text) || null,
-      () =>
-        setWritten((current) =>
-          current.question
-            ? current
-            : { ...current, mode: asked.mode, question: asked.question },
-        ),
+      about?.text ?? null,
+      onFailed,
     );
   }
 
   useImperativeHandle(ref, () => ({
-    explain: () => {
+    explain: (selected) => {
       setIsOpen(true);
-      if (companion.exchanges.length === 0) setIsNoteDue(true);
-      if (!draft.question) setWritten({ ...written, mode: "passage" });
-
-      ask("ask", {
-        ...draft,
-        mode: "passage",
-        question: "Explain this passage.",
-      });
+      ask("Explain this passage.", selected);
     },
-    writeAbout: () => {
+    writeAbout: (selected) => {
       setIsOpen(true);
-      setWritten((current) => ({ ...current, mode: "passage" }));
+      setPassage(selected);
     },
   }));
 
@@ -88,10 +71,7 @@ export function ReadingCompanion({
       <CompanionTranscript
         companion={companion}
         outline={text.outline}
-        isNoteDue={isNoteDue}
-        onChoose={(question) =>
-          ask("ask", { ...draft, mode: "spoiler-free", question })
-        }
+        onChoose={(prompt) => ask(prompt, null)}
         onOpen={(range) => {
           setIsOpen(false);
           onOpen(range);
@@ -99,15 +79,18 @@ export function ReadingCompanion({
       />
       <CompanionComposer
         isOpen={isOpen}
-        draft={draft}
-        selected={passage?.text ?? null}
+        question={question}
+        quote={passage?.text ?? null}
         isPending={companion.isPending}
-        onChange={(change) =>
-          setWritten((current) => ({ ...current, ...change }))
-        }
-        onAsk={(action) => {
-          ask(action, draft);
-          setWritten({ ...written, question: "" });
+        onWrite={setQuestion}
+        onClearQuote={() => setPassage(null)}
+        onAsk={() => {
+          ask(question.trim(), passage, () => {
+            setQuestion((current) => current || question);
+            setPassage((current) => current ?? passage);
+          });
+          setQuestion("");
+          setPassage(null);
         }}
         onStop={companion.stop}
       />

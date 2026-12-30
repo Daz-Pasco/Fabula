@@ -138,7 +138,7 @@ services:
       RECOMMENDER_URL: http://rank:8000
       FABULA_SPEECH_URL: http://speech:8000
       RECOMMENDER_SECRET: ${RECOMMENDER_SECRET:?}
-      FABULA_CHAT_OPENAI_API_KEY: ${FABULA_CHAT_OPENAI_API_KEY:-}
+      FABULA_CHAT_ANTHROPIC_API_KEY: ${FABULA_CHAT_ANTHROPIC_API_KEY:-}
     networks: [internal, default, speech]
     ports:
       - 127.0.0.1:${FABULA_PORT:-3000}:3000

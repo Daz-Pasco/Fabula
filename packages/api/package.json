@@ -20,7 +20,7 @@
     "@orpc/ratelimit": "catalog:",
     "@orpc/server": "catalog:",
     "@tanstack/ai": "catalog:",
-    "@tanstack/ai-openai": "catalog:",
+    "@tanstack/ai-anthropic": "catalog:",
     "drizzle-orm": "catalog:",
     "htmlparser2": "catalog:",
     "minisearch": "catalog:",

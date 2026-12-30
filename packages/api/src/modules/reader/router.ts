@@ -127,12 +127,12 @@ export const readerRouter = {
   ),
   ask: reader.ask.handler(({ input, signal: request, context: { actor } }) =>
     runLatest({ kind: "ask", readerId: actor.id, request }, async (signal) => {
-      const text = await getDatabase().transaction((transaction) =>
-        admitQuestion(transaction, actor.id, input, signal),
+      const { text, settings } = await getDatabase().transaction(
+        (transaction) => admitQuestion(transaction, actor.id, input, signal),
       );
 
       signal.throwIfAborted();
-      return askReader(text, input, signal);
+      return askReader(text, input, settings, signal);
     }),
   ),
   speak: reader.speak.handler(

@@ -42,6 +42,9 @@ export function progressOf(outline: Outline, at: TextPoint) {
   return charactersBefore(outline, at) / totalCharacters(outline);
 }
 
+export const charactersLeft = (outline: Outline, at: TextPoint) =>
+  totalCharacters(outline) - charactersBefore(outline, at);
+
 export function hasPoint({ sections }: Outline, at: TextPoint) {
   const section = sections[at.section];
 

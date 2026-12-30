@@ -55,12 +55,12 @@ Per usare l'applicazione:
   reindirizzamento da registrare in Google è
   `http://localhost:3000/api/auth/callback/google`. Se si imposta
   `FABULA_PORT`, usare la stessa porta anche nell'URI registrato;
-- `FABULA_CHAT_OPENAI_API_KEY`: facoltativa, abilita l'assistente e le risposte
+- `FABULA_CHAT_ANTHROPIC_API_KEY`: facoltativa, abilita l'assistente e le risposte
   nel lettore. Le chiamate sono a consumo.
 
 Prima della build, verificare la configurazione senza stampare le credenziali.
 Se `config --quiet` segnala un valore mancante, correggere il file e ripetere
-il controllo. La validazione non verifica l'accesso a Google o a OpenAI.
+il controllo. La validazione non verifica l'accesso a Google o ad Anthropic.
 
 ```sh
 export COMPOSE_ENV_FILES=.local/compose.env
@@ -102,7 +102,7 @@ docker compose ps web rank speech
 docker compose logs --tail 50 rank speech
 ```
 
-In assenza della chiave OpenAI, la ricerca dei passaggi nel libro resta
+In assenza della chiave Anthropic, la ricerca dei passaggi nel libro resta
 disponibile. Un messaggio di testo insufficiente, da solo, non indica
 un errore di configurazione. Prima di condividere i log, rimuovere eventuali
 dati personali e credenziali.

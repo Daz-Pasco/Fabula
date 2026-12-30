@@ -27,7 +27,7 @@ export default defineConfig({
       DATABASE_URL: database ?? "",
       RECOMMENDER_URL: "http://recommender.test",
       RECOMMENDER_SECRET: "s".repeat(32),
-      FABULA_CHAT_OPENAI_API_KEY: "",
+      FABULA_CHAT_ANTHROPIC_API_KEY: "",
     },
     include: [
       "{apps,packages,tools}/*/test/**/*.test.{ts,tsx}",

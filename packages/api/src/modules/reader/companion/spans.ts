@@ -38,3 +38,8 @@ export const commonSpan = (a: Span, b: Span): Span => ({
   from: later(a.from, b.from),
   to: earlier(a.to, b.to),
 });
+
+export const around = ({ from, to }: Span, characters: number): Span => ({
+  from: { ...from, offset: Math.max(0, from.offset - characters) },
+  to: { ...to, offset: to.offset + characters },
+});

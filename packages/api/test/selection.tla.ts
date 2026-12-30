@@ -29,9 +29,6 @@ export const onlySelectedAndReadCharacters = () => {
     selection,
     readTo: page,
     question: "?",
-    action: "find",
-    mode: "passage",
-    protect: true,
   });
   const span = commonSpan(part, readSoFar(outline, page));
   const begins = span.from.section * 3 + span.from.offset;

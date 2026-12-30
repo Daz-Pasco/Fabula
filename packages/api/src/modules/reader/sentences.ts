@@ -16,18 +16,3 @@ export function* sentences(text: string) {
     start = end;
   }
 }
-
-const closing = /[\p{Cf}\p{Mn}]*[\p{Pe}\p{Pf}"']/uy;
-
-export function cutsSentence(text: string, at: number) {
-  if (at === 0 || at === text.length) return false;
-  const before = text.slice(Math.max(0, at - 32), at);
-  const after = text.slice(at, at + 32);
-  if (/[\n\f]\s*$/.test(before) || /^\s*[\n\f]/.test(after)) return false;
-  closing.lastIndex = at;
-  return (
-    !/\p{Sentence_Terminal}[\p{Pe}\p{Pf}"']*\s*$/u.test(before) ||
-    closing.test(text) ||
-    continues(before, after)
-  );
-}

@@ -1,20 +1,13 @@
 import type { Question } from "@fabula/contracts/reader/companion";
 import type { Passage } from "../collect-passages";
 
-type Search = (passages: readonly Passage[]) => Promise<Passage[]>;
+export interface Material {
+  question: Question;
+  passages: readonly Passage[];
+  found: readonly Passage[];
+}
 
 export interface ReadingMode {
-  protects: (question: Question) => boolean;
-  scope: "book" | "selection";
   instructions: string;
-  find: (
-    passages: readonly Passage[],
-    question: Question,
-    search: Search,
-  ) => Promise<readonly Passage[]>;
-  choose: (
-    found: readonly Passage[],
-    passages: readonly Passage[],
-    question: Question,
-  ) => Passage[];
+  choose: (material: Material) => Passage[];
 }

@@ -136,7 +136,7 @@ export const readerContract = {
   settings: oc.output(readerSettingsSchema),
   saveSettings: oc.input(readerSettingsSchema).output(readerSettingsSchema),
   ask: ofVersion
-    .errors({ TOO_MANY_REQUESTS: {} })
+    .errors({ TOO_MANY_REQUESTS: {}, SERVICE_UNAVAILABLE: {} })
     .input(questionSchema.extend(version.shape))
     .output(answerSchema),
   speak: ofVersion

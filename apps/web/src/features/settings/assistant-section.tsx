@@ -122,7 +122,7 @@ function AssistantForm({ saved }: { saved: AssistantSettings }) {
         </SettingsRow>
         <SettingsRow
           title="Avoid spoilers"
-          description="No twists or endings unless you ask. In the reader you can change it for each question."
+          description="No twists or endings unless you ask. In the reader, answers stop at the page you have reached."
         >
           <Checkbox
             aria-label="Avoid spoilers"

@@ -1,80 +1,65 @@
-import type { Question } from "@fabula/contracts/reader/companion";
 import { questionLength } from "@fabula/contracts/reader/limits";
 import { MessageComposer } from "@fabula/ui/components/message-composer";
 import { Button } from "@fabula/ui/primitives/button";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@fabula/ui/primitives/tooltip";
-import { ArrowUp, Square, TextSearch } from "lucide-react";
-import { ModeOptions } from "./mode-options";
-import { ModeSelect } from "./mode-select";
-import type { QuestionDraft } from "./question-draft";
+import { ArrowUp, Square, X } from "lucide-react";
 
 export function CompanionComposer({
   isOpen,
-  draft,
-  selected,
+  question,
+  quote,
   isPending,
-  onChange,
+  onWrite,
+  onClearQuote,
   onAsk,
   onStop,
 }: {
   isOpen: boolean;
-  draft: QuestionDraft;
-  selected: string | null;
+  question: string;
+  quote: string | null;
   isPending: boolean;
-  onChange: (change: Partial<QuestionDraft>) => void;
-  onAsk: (action: Question["action"]) => void;
+  onWrite: (question: string) => void;
+  onClearQuote: () => void;
+  onAsk: () => void;
   onStop: () => void;
 }) {
-  const canAsk =
-    !isPending &&
-    draft.question.trim() !== "" &&
-    (draft.mode !== "passage" || selected !== null);
+  const canAsk = !isPending && question.trim() !== "";
 
   return (
     <MessageComposer
       isOpen={isOpen}
       aria-label="Question about this text"
-      placeholder="Ask about this book…"
+      placeholder={quote ? "Ask about this passage…" : "Ask about this book…"}
       maxLength={questionLength}
-      value={draft.question}
-      onValueChange={(question) => onChange({ question })}
+      value={question}
+      onValueChange={onWrite}
       onSubmit={() => {
-        if (canAsk) onAsk("ask");
+        if (canAsk) onAsk();
       }}
       above={
-        <ModeOptions draft={draft} selected={selected} onChange={onChange} />
-      }
-    >
-      <ModeSelect mode={draft.mode} onChange={(mode) => onChange({ mode })} />
-      <Tooltip delay={160}>
-        <TooltipTrigger
-          render={
+        quote ? (
+          <div className="mb-1 flex items-start gap-2 border-b px-2 pt-1 pb-2">
+            <p className="line-clamp-2 min-w-0 flex-1 text-xs text-muted-foreground">
+              “{quote.trim()}”
+            </p>
             <Button
               variant="muted"
-              size="icon-sm"
-              aria-label="Find passages"
-              disabled={!canAsk}
-              focusableWhenDisabled
-              onClick={() => onAsk("find")}
-              className="rounded-full"
-            />
-          }
-        >
-          <TextSearch aria-hidden="true" />
-        </TooltipTrigger>
-        <TooltipContent>Find passages</TooltipContent>
-      </Tooltip>
+              size="icon-xs"
+              aria-label="Remove passage"
+              onClick={onClearQuote}
+            >
+              <X aria-hidden="true" />
+            </Button>
+          </div>
+        ) : null
+      }
+    >
       {isPending ? (
         <Button
           key="stop"
           size="icon-sm"
           aria-label="Stop"
           onClick={onStop}
-          className="rounded-full"
+          className="ml-auto rounded-full"
         >
           <Square aria-hidden="true" className="size-2.5 fill-current" />
         </Button>
@@ -86,7 +71,7 @@ export function CompanionComposer({
           size="icon-sm"
           aria-label="Ask"
           disabled={!canAsk}
-          className="rounded-full"
+          className="ml-auto rounded-full"
         >
           <ArrowUp aria-hidden="true" />
         </Button>

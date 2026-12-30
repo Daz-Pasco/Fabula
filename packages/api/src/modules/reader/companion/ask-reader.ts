@@ -1,129 +1,135 @@
+import type { AssistantSettings } from "@fabula/contracts/assistant/settings";
 import type { ReadableText } from "@fabula/contracts/reader";
-import type {
-  Answer,
-  Claim,
-  Question,
-} from "@fabula/contracts/reader/companion";
+import type { Answer, Question } from "@fabula/contracts/reader/companion";
+import { charactersLeft } from "@fabula/contracts/reader/outline";
 import { comparePoints } from "@fabula/contracts/reader/text";
 import { describeFailure } from "@fabula/db/errors";
-import { isModelAvailable } from "../../../integrations/openai/luna";
+import { isModelAvailable } from "../../../integrations/claude/haiku";
+import { UnavailableError } from "../../../platform/failures";
 import { throwIfUnwanted } from "../run-latest";
 import { answerQuestion } from "./answer-question";
 import { bookSource } from "./book-source";
-import { checkSupport } from "./check-support";
+import { keepSupported } from "./check-support";
 import { collectPassages, type Passage } from "./collect-passages";
 import { expandQuestion } from "./expand-question";
-import { type CitedClaim, findCitations } from "./find-citations";
+import { findCitations } from "./find-citations";
 import { limits } from "./limits";
 import { modes } from "./modes";
+import { customize } from "./modes/custom";
+import { pickPassages } from "./modes/pick-passages";
 import { rankPassages } from "./rank-passages";
-import { commonSpan, readSoFar, selectedSpan, wholeBook } from "./spans";
+import {
+  around,
+  commonSpan,
+  readSoFar,
+  type Span,
+  selectedSpan,
+  wholeBook,
+} from "./spans";
+
+const insufficient: Answer = { status: "insufficient" };
 
 const startOf = ({ range: { section, start } }: Passage) => ({
   section,
   offset: start,
 });
 
-const showPassages = (
-  passages: readonly Passage[],
-  providerAvailable: boolean,
-): Answer => ({
-  status: "passages",
-  providerAvailable,
-  passages: passages
-    .slice(0, limits.passages)
-    .map(({ range, text }) => ({ range, quote: text })),
-});
+function showPassages(passages: readonly Passage[]): Answer {
+  if (passages.length === 0) return insufficient;
 
-async function hideUnproven(
-  { text, ...evidence }: CitedClaim,
-  signal: AbortSignal,
-): Promise<Claim> {
-  if (text === null) return { ...evidence, text: null, support: "unchecked" };
-  const support = await checkSupport(
-    { quote: evidence.quote, claim: text },
-    signal,
-  );
-
-  return support === "verified"
-    ? { ...evidence, text, support }
-    : { ...evidence, text: null, support };
+  return {
+    status: "passages",
+    passages: passages
+      .slice(0, limits.passages)
+      .map(({ range, text }) => ({ range, quote: text })),
+  };
 }
 
 export async function askReader(
   text: ReadableText,
   question: Question,
+  settings: AssistantSettings,
   signal: AbortSignal,
 ): Promise<Answer> {
   const { outline } = text;
-  const reading = modes[question.mode];
-  const isProtected = reading.protects(question);
-  const bookSpan = isProtected
+  const isProtected = settings.avoidSpoilers;
+  const book = isProtected
     ? readSoFar(outline, question.readTo)
     : wholeBook(outline);
-  const passages = await collectPassages(
-    bookSource(text),
-    reading.scope === "selection"
-      ? commonSpan(selectedSpan(question), bookSpan)
-      : bookSpan,
-    signal,
+  const source = bookSource(text);
+  const collect = (span: Span) =>
+    collectPassages(source, commonSpan(span, book), signal);
+  const selected =
+    question.selection && (await collect(selectedSpan(question)));
+
+  if (selected?.length === 0) return insufficient;
+
+  const passages = await collect(
+    selected ? around(selectedSpan(question), limits.aroundSelection) : book,
   );
 
-  if (passages.length === 0) return { status: "insufficient" };
+  if (passages.length === 0) return insufficient;
 
-  const canAnswer = question.action === "ask" && isModelAvailable();
-  const found = await reading.find(passages, question, async (some) =>
-    rankPassages(
-      some,
-      canAnswer
-        ? await expandQuestion(
-            { question: question.question, language: outline.language },
-            signal,
-          )
-        : [question.question],
-      signal,
-    ),
-  );
-
-  if (question.action === "find") {
-    return found.length
-      ? showPassages(found, true)
-      : { status: "insufficient" };
+  if (!isModelAvailable()) {
+    return showPassages(
+      selected ?? (await rankPassages(passages, [question.question], signal)),
+    );
   }
 
-  const chosen = reading.choose(found, passages, question);
-
-  if (chosen.length === 0) return { status: "insufficient" };
-
-  if (!canAnswer) return showPassages(found.length ? found : chosen, false);
-
-  const ordered = chosen.toSorted((a, b) =>
+  const { mode, terms } = selected
+    ? { mode: "passage" as const, terms: [] }
+    : await expandQuestion(
+        { question: question.question, language: outline.language },
+        signal,
+      );
+  const found = terms.length
+    ? await rankPassages(passages, [question.question, ...terms], signal)
+    : [];
+  const { instructions, choose } = customize(modes[mode], settings);
+  const chosen = choose({ question, passages, found }).toSorted((a, b) =>
     comparePoints(startOf(a), startOf(b)),
   );
 
-  try {
-    const claims = findCitations(
-      ordered,
-      await answerQuestion(
-        { question, reading, passages: ordered, isProtected },
-        signal,
-      ),
-      isProtected,
+  const propose = () =>
+    answerQuestion(
+      {
+        question: question.question,
+        selection:
+          selected &&
+          pickPassages(selected, limits.context / 2)
+            .map(({ text }) => text)
+            .join("\n"),
+        wishes: settings.wishes,
+        instructions,
+        passages: chosen,
+        isUnfinished:
+          isProtected &&
+          charactersLeft(outline, question.readTo) > limits.credits,
+      },
+      signal,
     );
 
-    if (claims.length === 0) return { status: "insufficient" };
+  try {
+    for (let attempt = 0; attempt < limits.attempts; attempt++) {
+      const proposed = await propose();
+      if (proposed.length === 0) break;
 
-    return {
-      status: "answered",
-      claims: isProtected
-        ? await Promise.all(claims.map((claim) => hideUnproven(claim, signal)))
-        : claims.map((claim) => ({ ...claim, support: "unchecked" })),
-    };
+      const claims = await keepSupported(
+        findCitations(chosen, proposed),
+        chosen,
+        signal,
+      );
+      if (claims.length) return { status: "answered", claims };
+    }
+
+    return insufficient;
   } catch (error) {
     throwIfUnwanted(signal);
 
     console.error("reader.companion", describeFailure(error));
 
-    return showPassages(found.length ? found : chosen, false);
+    if (found.length === 0) throw new UnavailableError();
+
+    return showPassages(found);
   }
 }

@@ -2,8 +2,8 @@ import { getDatabase } from "@fabula/db/connection";
 import { describeFailure } from "@fabula/db/errors";
 import { chat } from "@tanstack/ai";
 import { z } from "zod";
-import { createChatAdapter } from "../../integrations/openai/chat";
-import { followSignal } from "../../integrations/openai/follow-signal";
+import { createChatAdapter } from "../../integrations/claude/chat";
+import { followSignal } from "../../integrations/claude/follow-signal";
 import { lockReader } from "../../platform/lock-reader";
 import { RunFailure } from "./failure";
 import { describeProposals, describeRecommendations } from "./history";
@@ -75,7 +75,7 @@ async function writeNotes(
     ],
     outputSchema: notesSchema,
     reasoning: { level: "off" },
-    modelOptions: { max_output_tokens: 1024, store: false },
+    modelOptions: { max_tokens: 1024 },
     debug: false,
   });
 

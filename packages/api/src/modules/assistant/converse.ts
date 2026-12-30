@@ -4,7 +4,7 @@ import {
   assistantTools,
 } from "@fabula/contracts/assistant";
 import { chat, type RunFinishedEvent } from "@tanstack/ai";
-import { createChatAdapter } from "../../integrations/openai/chat";
+import { createChatAdapter } from "../../integrations/claude/chat";
 import { readContext } from "./context";
 import { RunFailure } from "./failure";
 import { instructions } from "./instructions";
@@ -25,11 +25,10 @@ function announceProposals({ proposals: { asked, saved } }: LiveRun) {
   return `${saved} proposed changes are ready for your review.`;
 }
 
-function requireWholeAnswer({ metadata }: RunFinishedEvent) {
-  const reason = metadata?.tanstack?.finishReason;
-
-  if (reason === "length") throw new RunFailure("output_limit");
-  if (reason === "content_filter") throw new RunFailure("unavailable");
+function requireAnswer({ metadata }: RunFinishedEvent) {
+  if (metadata?.tanstack?.finishReason === "content_filter") {
+    throw new RunFailure("unavailable");
+  }
 }
 
 export async function* converse(
@@ -57,10 +56,9 @@ export async function* converse(
     systemPrompts: [instructions, voice],
     messages,
     ...createToolset(run),
-    agentLoopStrategy: ({ finishReason }) =>
-      finishReason !== "length" && run.proposals.asked === 0,
+    agentLoopStrategy: () => run.proposals.asked === 0,
     reasoning: { level: "low" },
-    modelOptions: { max_output_tokens: 2048, store: false },
+    modelOptions: { max_tokens: 4096 },
     debug: false,
   });
   let held = "";
@@ -71,8 +69,12 @@ export async function* converse(
     for await (const chunk of chunks) {
       signal.throwIfAborted();
 
-      if (chunk.type === "RUN_ERROR") throw new RunFailure("unavailable");
-      if (chunk.type === "RUN_FINISHED") requireWholeAnswer(chunk);
+      if (chunk.type === "RUN_ERROR") {
+        throw new RunFailure(
+          chunk.code === "max_tokens" ? "output_limit" : "unavailable",
+        );
+      }
+      if (chunk.type === "RUN_FINISHED") requireAnswer(chunk);
       if (chunk.type === "TOOL_CALL_START") {
         const name = assistantTools.find((tool) => tool === chunk.toolCallName);
 

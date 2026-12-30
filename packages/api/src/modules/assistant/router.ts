@@ -1,7 +1,7 @@
 import { getDatabase, snapshot } from "@fabula/db/connection";
 import { ConflictError } from "@fabula/db/errors";
 import { z } from "zod";
-import { isModelAvailable } from "../../integrations/openai/luna";
+import { isModelAvailable } from "../../integrations/claude/haiku";
 import { UnavailableError } from "../../platform/failures";
 import { runOnce, runOperation } from "../../platform/operations";
 import { protectedProcedures } from "../../platform/procedures";

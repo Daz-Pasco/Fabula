@@ -2,6 +2,7 @@ import type { Outline } from "@fabula/contracts/reader/outline";
 import type { TextRange } from "@fabula/contracts/reader/text";
 import { DriveLoader } from "@fabula/ui/components/drive-loader";
 import { MessageBubble } from "@fabula/ui/components/message-bubble";
+import { useAssistantSettings } from "../../../shared/assistant-settings";
 import { useOnline } from "../../../shared/use-online";
 import { AnswerText } from "./answer-text";
 import { describeAnswer, describeError } from "./describe-answer";
@@ -17,8 +18,9 @@ export function CompanionExchange({
   onOpen: (passage: TextRange) => void;
 }) {
   const isOnline = useOnline();
+  const { avoidSpoilers } = useAssistantSettings();
   const status =
-    (answer && describeAnswer(answer)) ??
+    (answer && describeAnswer(answer, avoidSpoilers)) ??
     (error && describeError(error, isOnline));
 
   return (

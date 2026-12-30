@@ -1,30 +1,16 @@
 import type { Answer } from "@fabula/contracts/reader/companion";
 import { hasCode } from "../../../shared/rpc-error";
 
-export function describeAnswer(answer: Answer) {
-  switch (answer.status) {
+export function describeAnswer({ status }: Answer, avoidSpoilers: boolean) {
+  switch (status) {
     case "insufficient":
-      return "Could not find an answer in the text.";
+      return avoidSpoilers
+        ? "I can’t find this in what you’ve read so far. If it comes later, I won’t spoil it."
+        : "I can’t find this in the book.";
     case "passages":
-      return answer.providerAvailable
-        ? "Matching passages"
-        : "Answers are unavailable right now. You can read the matching passages below.";
+      return "The assistant is unavailable right now. You can read the related passages.";
     case "answered":
-      if (
-        answer.claims.some(
-          ({ support, text }) => support === "unchecked" && text !== null,
-        )
-      ) {
-        return "The quotes match the text. The explanation has not been checked against them.";
-      }
-      if (answer.claims.some(({ support }) => support === "unchecked")) {
-        return "Only quotes are shown where the answer could not be checked.";
-      }
-
-      if (answer.claims.some(({ support }) => support === "unproven")) {
-        return "Only quotes are shown where the source did not support the explanation.";
-      }
-      return "The explanation was checked against the quoted passages.";
+      return null;
   }
 }
 
@@ -32,6 +18,9 @@ export function describeError(error: Error, isOnline: boolean) {
   if (error.name === "AbortError") return "Stopped.";
   if (hasCode(error, "TOO_MANY_REQUESTS")) {
     return "Question limit reached. Try again later.";
+  }
+  if (hasCode(error, "SERVICE_UNAVAILABLE")) {
+    return "The assistant is temporarily unavailable. Try again later.";
   }
 
   return isOnline

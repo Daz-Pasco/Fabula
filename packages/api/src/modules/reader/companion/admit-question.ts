@@ -2,13 +2,14 @@ import type { TextVersion } from "@fabula/contracts/reader";
 import type { Question } from "@fabula/contracts/reader/companion";
 import { hasPoint, hasRange } from "@fabula/contracts/reader/outline";
 import type { Transaction } from "@fabula/db/connection";
-import { isModelAvailable } from "../../../integrations/openai/luna";
+import { isModelAvailable } from "../../../integrations/claude/haiku";
 import {
   NotFoundError,
   TooManyRequestsError,
 } from "../../../platform/failures";
 import { lockReader } from "../../../platform/lock-reader";
 import { countSiteQuestion } from "../../../platform/rate-limit";
+import { readSettings } from "../../assistant";
 import { openVersion } from "../open-text";
 import { limits } from "./limits";
 import { clearOldQuestions, countQuestions, insertQuestion } from "./queries";
@@ -38,7 +39,7 @@ async function countIn(
 export async function admitQuestion(
   transaction: Transaction,
   userId: string,
-  { textId, digest, action, readTo, selection }: Question & TextVersion,
+  { textId, digest, readTo, selection }: Question & TextVersion,
   signal: AbortSignal,
 ) {
   const text = await openVersion(transaction, userId, textId, digest);
@@ -50,9 +51,7 @@ export async function admitQuestion(
     throw new NotFoundError();
   }
 
-  if (action === "ask" && isModelAvailable()) {
-    await countIn(transaction, userId, signal);
-  }
+  if (isModelAvailable()) await countIn(transaction, userId, signal);
 
-  return text;
+  return { text, settings: await readSettings(transaction, userId) };
 }

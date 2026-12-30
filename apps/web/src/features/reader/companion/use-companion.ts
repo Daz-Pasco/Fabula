@@ -60,7 +60,7 @@ export function useCompanion(
     exchanges,
     scroll,
     isPending,
-    ask: (question: Question, quote: string | null, onFailed: () => void) => {
+    ask: (question: Question, quote: string | null, onFailed?: () => void) => {
       const exchange = { id: crypto.randomUUID(), question, quote };
 
       setExchanges((current) => [...current, exchange]);
@@ -69,7 +69,7 @@ export function useCompanion(
         onSuccess: (answer) => finish(exchange.id, { answer }),
         onError: (error) => {
           finish(exchange.id, { error });
-          onFailed();
+          onFailed?.();
         },
       });
     },
